@@ -157,7 +157,6 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .ch-move{font-family:"Bungee";font-size:18px;line-height:1.2}
 .ch-move small{display:block;font-family:"Chakra Petch";font-size:14px;font-weight:500;color:var(--dim);letter-spacing:.02em;margin-top:4px}
 .ch-quote{font-size:16px;line-height:1.5;font-style:italic;border-left:3px solid var(--accent);padding:6px 12px;
-  background:linear-gradient(90deg,color-mix(in srgb,var(--accent) 12%, transparent),transparent)}
 .ch-quote.speaking{animation:speak 1s ease-in-out infinite}
 @keyframes speak{50%{border-left-color:#fff}}
 .ch-actions{position:absolute;z-index:3;left:0;right:0;bottom:0;display:flex;gap:10px;justify-content:center;
@@ -378,6 +377,4 @@ button,.card,.stage{touch-action:manipulation}
 .g-end-title.lose{color:#ff4d4d;text-shadow:3px 3px 0 #000}
 .g-end-score{font-size:16px;font-weight:700;letter-spacing:.1em}
 .g-end-score b{font-family:"Press Start 2P",monospace;font-size:18px;color:var(--accent)}
-.g-end-quote{font-size:15px;line-height:1.45;font-style:italic;border-left:3px solid var(--accent);padding:6px 12px;text-align:left;
-  background:linear-gradient(90deg,color-mix(in srgb,var(--accent) 12%, transparent),transparent)}
 .g-end-actions{display:flex;gap:10px;margin-top:6px}

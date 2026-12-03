@@ -403,7 +403,6 @@
     $("#g-end-title").textContent = title;
     $("#g-end-title").className = "g-end-title " + cls;
     $("#g-end-score").innerHTML = `<b>${goals}</b> GOLS · <b>${saves}</b> ATURADES`;
-    $("#g-end-quote").textContent = `“${ch.line}”`;
     endEl.classList.add("on");
     if (cls === "win") sfx.cheer(); else sfx.sad();
     await wait(700);
