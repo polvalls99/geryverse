@@ -31,7 +31,7 @@ window.GERYS = [
     line: "[calm] {La defensa és el meu camí. La porteria no caurà mai. Companys, mantingueu la posició: la victòria és només per als que no abandonen el seu honor.|守りこそ、我が道。このゴールは決して落ちない。仲間よ、持ち場を守れ。勝利は、誇りを捨てぬ者にのみ訪れる。}",
   },
   {
-    id: "diva", name: "GERARD SLAYNE", title: "La Diva", cls: "Mag · Glamour",
+    id: "diva", name: "GERARDIVA", title: "La Diva", cls: "Mag · Glamour",
     color: "#ff3ec9",
     bio: "Va arribar al pavelló amb un abric de pell rosa i ulleres de sol a les deu de la nit. No para pilotes: les rebutja per falta d'estil. Si l'enfoca una càmera, gira la cara bona. Si li marquen, és que la bola no estava a l'altura de l'outfit.",
     stats: [["GLAMOUR", 10], ["DRAMA", 10], ["PURPURINA", 10], ["HUMILITAT", 0]],
@@ -47,7 +47,7 @@ window.GERYS = [
     line: "[frustrated] Nah, nah, nah... això és lag, tio! Impossible! L'àrbitre té un ping de tres-cents! [shouting] Reporta'l i reiniciem la partida, que això no és normal!",
   },
   {
-    id: "boss", name: "G-MONEY", title: "El Capo", cls: "Boss · Intocable",
+    id: "boss", name: "BIG GERRY", title: "El Capo", cls: "Boss · Intocable",
     color: "#f5c542",
     bio: "Va començar venent cromos al pati i ara controla tot el pavelló. No aixeca mai la veu: quan G-Money arqueja una cella, la defensa ja sap què ha de fer. La porteria és el seu block i aquí no entra ningú sense permís.",
     stats: [["RESPECTE", 10], ["BLING", 10], ["CALMA", 9], ["PRESSA", 0]],
@@ -55,7 +55,7 @@ window.GERYS = [
     line: "[calm] Yo... listen up, my people. This goal is my block, you feel me? Nobody gets in without my permission. Respect the boss.",
   },
   {
-    id: "romantic", name: "GERARD LUST", title: "El Sensual", cls: "Encantador · Nocturn",
+    id: "romantic", name: "GERARD DE LA NIT", title: "El Sensual", cls: "Encantador · Nocturn",
     color: "#c1121f",
     bio: "Llum d'espelma, camisa de setí mig descordada i una rosa a la mà. Ningú sap com ha arribat un sofà de vellut al vestidor, però ningú gosa preguntar. Parla xiuxiuejant fins i tot per demanar la cinta del stick.",
     stats: [["SEDUCCIÓ", 10], ["ESPELMES", 10], ["MIRADA", 10], ["VERGONYA", 0]],
@@ -71,7 +71,7 @@ window.GERYS = [
     line: "[laughs] Tranquil·la, princesa, no cal que em miris tant, que després la gent s'enamora. Jo venia a jugar un partit... però si avui soc irresistible, què hi farem?",
   },
   {
-    id: "arab", name: "EL SULTÁN", title: "El Príncep del Desert", cls: "Reialesa · Calma",
+    id: "arab", name: "AL-GERARD", title: "El Príncep del Desert", cls: "Reialesa · Calma",
     color: "#e9b44c",
     bio: "Va arribar al partit en un 4x4 blanc travessant les dunes, amb el seu falcó a l'espatlla. No s'altera mai: si li marquen, diu «inshallah» i continua. Considera la porteria el seu palau i els defenses, els seus súbdits.",
     stats: [["AUTORITAT", 10], ["PETROLI", 10], ["CALMA", 10], ["INSHALLAHS", 10, "∞"]],
