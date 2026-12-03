@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bungee&family=Bungee+Shade&family=Chakra+Petch:wght@500;700&family=Press+Start+2P&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=16">
+<link rel="stylesheet" href="style.css?v=17">
 </head>
 <body>
 <div id="bg"><div id="bg-img"></div></div>
@@ -20,8 +20,21 @@
 
 <!-- INTRO -->
 <section id="intro" class="screen active">
-  <h1 class="logo" data-text="GERYVERSE">GERYVERSE</h1>
-  <button id="start" class="start">🪙 INSERT COIN</button>
+  <!-- màquina apagada: només la ranura de la moneda -->
+  <div class="slot" aria-label="Insereix una moneda">
+    <div class="slot-plate">
+      <div class="slot-hole"></div>
+      <div class="slot-coin"></div>
+    </div>
+    <div class="slot-led">INSERT COIN</div>
+    <div class="slot-price">1 CREDIT · TOCA LA MONEDA</div>
+  </div>
+  <!-- pantalla encesa -->
+  <div class="crt">
+    <h1 class="logo" data-text="GERYVERSE">GERYVERSE</h1>
+    <button id="start" class="start">PREM START</button>
+  </div>
+  <div class="crt-line"></div>
 </section>
 
 <!-- SELECT -->
@@ -123,10 +136,10 @@
 
 <div id="flash"></div>
 <div id="rotate"><div>📱</div>Gira el mòbil</div>
-<script src="data.js?v=16" charset="utf-8"></script>
-<script src="app.js?v=16" charset="utf-8"></script>
-<script src="pixel.js?v=16" charset="utf-8"></script>
-<script src="game-data.js?v=16" charset="utf-8"></script>
-<script src="game.js?v=16" charset="utf-8"></script>
+<script src="data.js?v=17" charset="utf-8"></script>
+<script src="app.js?v=17" charset="utf-8"></script>
+<script src="pixel.js?v=17" charset="utf-8"></script>
+<script src="game-data.js?v=17" charset="utf-8"></script>
+<script src="game.js?v=17" charset="utf-8"></script>
 </body>
 </html>

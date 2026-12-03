@@ -64,9 +64,9 @@ window.GK = {
     onGoal: { act: "kneel", burst: ["🍂"] },
     onSave: { act: "bow", burst: ["🌸", "🌸"] },
     lines: {
-      save: ["[calm] El meu honor està intacte.", "[calm] Mamotta. Protegit.", "[calm] La porteria no caurà mai."],
-      goal: ["[sighs] Deshonor...", "[sad] El meu mestre estaria decebut.", "[calm] Meditaré sobre aquest gol."],
-      final: { humil: "[sad] Deshonor absolut. Em retiro a la muntanya.", win: "[calm] Has lluitat amb honor. Avui, la victòria és teva.", lose: "[calm] Bona batalla. Però la porteria resisteix.", wall: "[calm] Ni un sol cop. El camí del samurai és invencible." },
+      save: ["[calm] {El meu honor està intacte.|我が名誉は、傷ひとつない。}", "[calm] {Protegit.|守った。}", "[calm] {La porteria no caurà mai.|このゴールは、決して落ちぬ。}"],
+      goal: ["[sighs] {Deshonor...|恥だ…}", "[sad] {El meu mestre estaria decebut.|師匠が見たら、失望するだろう。}", "[calm] {Meditaré sobre aquest gol.|この失点、瞑想して反省する。}"],
+      final: { humil: "[sad] {Deshonor absolut. Em retiro a la muntanya.|完全なる恥。山に籠もる。}", win: "[calm] {Has lluitat amb honor. Avui la victòria és teva.|見事な戦いだった。今日の勝利はお前のものだ。}", lose: "[calm] {Bona batalla. Però la porteria resisteix.|良い戦いだった。だが、ゴールは揺るがぬ。}", wall: "[calm] {Ni un sol cop. El camí del samurai és invencible.|一撃も通さぬ。侍の道は無敵なり。}" },
     },
   },
 
@@ -114,9 +114,9 @@ window.GK = {
     onGoal: { act: "shrug", burst: ["💵"] },
     onSave: { act: "flex", burst: ["💸", "💎"] },
     lines: {
-      save: ["[calm] Respect the boss.", "[calm] Aquí no entra ningú sense permís.", "[laughs] You feel me?"],
-      goal: ["[calm] Yo... això ho pagaràs.", "[calm] Algú parlarà amb el teu advocat.", "[calm] No passa res. Ho apunto."],
-      final: { humil: "[calm] Tants gols al meu block... algú ho pagarà, you feel me?", win: "[calm] Has guanyat. Respect. Però no t'hi acostumis.", lose: "[calm] El boss guanya. Com sempre.", wall: "[laughs] Aquí no entra ningú. Respect the boss." },
+      save: ["[calm] Respect the boss.", "[calm] Nobody gets in without permission.", "[laughs] You feel me?"],
+      goal: ["[calm] Yo... you gonna pay for that.", "[calm] My lawyer's gonna call you.", "[calm] It's cool. I'm writing that down."],
+      final: { humil: "[calm] That many goals on my block... somebody's gonna pay, you feel me?", win: "[calm] You won. Respect. But don't get used to it.", lose: "[calm] The boss wins. Like always.", wall: "[laughs] Nobody gets in here. Respect the boss." },
     },
   },
 
@@ -162,9 +162,9 @@ window.GK = {
     onGoal: { act: "calm", burst: ["🏜️"] },
     onSave: { act: "flex", burst: ["🪙", "👑", "🪙"] },
     lines: {
-      save: ["[confident] Inshallah, la bola és meva.", "[excited] Yallah! El Sultà no falla.", "[calm] Tranquils, nois... el Sultà és aquí."],
-      goal: ["[sighs] Mektub... estava escrit.", "[calm] Tranquil, khuya... inshallah la següent.", "[sighs] El falcó estava dormint."],
-      final: { humil: "[sighs] Mektub... el Sultà ha estat humiliat.", win: "[calm] Has guanyat, khuya. Inshallah, la revenja.", lose: "[confident] Yallah! El Sultà guanya, inshallah.", wall: "[excited] Ni una bola! El Sultà és el rei del desert!" },
+      save: ["[confident] {Inshallah, la bola és meva.|إن شاء الله، الكرة لي.}", "[excited] {Yallah! El Sultà no falla.|يلا! السلطان لا يخطئ أبداً.}", "[calm] {Tranquils, nois... el Sultà és aquí.|اطمئنوا يا شباب... السلطان هنا.}"],
+      goal: ["[sighs] {Mektub... estava escrit.|مكتوب... كان مكتوباً.}", "[calm] {Tranquil, germà... inshallah la següent.|لا بأس يا أخي... إن شاء الله المرة القادمة.}", "[sighs] {El falcó estava dormint.|الصقر كان نائماً.}"],
+      final: { humil: "[sighs] {Mektub... el Sultà ha estat humiliat.|مكتوب... لقد أُهين السلطان.}", win: "[calm] {Has guanyat, germà. Inshallah, la revenja.|فزت يا أخي. إن شاء الله، الثأر قريب.}", lose: "[confident] {Yallah! El Sultà guanya, inshallah.|يلا! السلطان ينتصر، إن شاء الله.}", wall: "[excited] {Ni una bola! El Sultà és el rei del desert!|ولا كرة واحدة! السلطان ملك الصحراء!}" },
     },
   },
 
@@ -178,9 +178,9 @@ window.GK = {
     onGoal: { act: "cry", burst: ["💧", "💧", "😭"] },
     onSave: { act: "peace", burst: ["✨", "💖", "⭐"] },
     lines: {
-      save: ["[excited] Yatta!! L'he parat, onii-chan!", "[excited] Kyaa! Soc invencible!", "[excited] Ganbatte, Gerard-chan!"],
-      goal: ["[sad] Uwaaa... dolent!", "[pouting] Onii-chan, no siguis dolent!", "[angry] Baka! Baka! Baka!"],
-      final: { humil: "[sad] Uwaaa! Onii-chan, ets molt dolent! Baka!", win: "[pouting] Has guanyat... però no t'ho perdono, onii-chan!", lose: "[excited] Yatta! He guanyat, onii-chan!", wall: "[excited] Kyaaa! Ni una! Soc invencible!" },
+      save: ["[excited] {Yatta! L'he parat, onii-chan!|やった！止めたよ、お兄ちゃん！}", "[excited] {Kyaa! Soc invencible!|きゃー！無敵だもん！}", "[excited] {Ànims, Gerard-chan!|がんばって、ジェラールちゃん！}"],
+      goal: ["[sad] {Uwaaa... dolent!|うわぁぁ…いじわる！}", "[pouting] {Onii-chan, no siguis dolent!|お兄ちゃん、いじわるしないでよ！}", "[angry] {Baka! Baka! Baka!|バカ！バカ！バカ！}"],
+      final: { humil: "[sad] {Uwaaa! Onii-chan, ets molt dolent! Baka!|うわぁぁ！お兄ちゃんのいじわる！バカ！}", win: "[pouting] Has guanyat... però no t'ho perdono, onii-chan!", lose: "[excited] {Yatta! He guanyat, onii-chan!|やった！勝ったよ、お兄ちゃん！}", wall: "[excited] {Kyaaa! Ni una! Soc invencible!|きゃー！一本も入れさせないもん！無敵！}" },
     },
   },
 
@@ -196,9 +196,9 @@ window.GK = {
     onGoal: { act: "mano", burst: ["🤌", "🍝"] },
     onSave: { act: "flex", burst: ["🍕", "🇮🇹", "🍷"] },
     lines: {
-      save: ["[confident] Capisci? Questa è casa mia!", "[excited] Mamma mia, che parata!", "[shouting] La famiglia protegeix!"],
+      save: ["[confident] Capisci? Questa è casa mia!", "[excited] Mamma mia, che parata!", "[shouting] La famiglia protegge!"],
       goal: ["[angry] Ma cosa fai?! Vergogna!", "[sighs] Qualcuno dovrà spiegarmi...", "[sad] Mamma mia... che disastro."],
-      final: { humil: "[angry] Mamma mia, che vergogna! La famiglia no ho perdonarà.", win: "[sighs] Hai vinto... però qualcuno dovrà spiegarmi cosa è successo.", lose: "[confident] Capisci? Questa è casa mia.", wall: "[shouting] Niente! La famiglia protegeix! Andiamo!" },
+      final: { humil: "[angry] Mamma mia, che vergogna! La famiglia non perdona.", win: "[sighs] Hai vinto... ma qualcuno dovrà spiegarmi cosa è successo.", lose: "[confident] Capisci? Questa è casa mia.", wall: "[shouting] Niente! La famiglia protegge! Andiamo!" },
     },
   },
 

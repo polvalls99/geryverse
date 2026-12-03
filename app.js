@@ -409,26 +409,24 @@
   }
   function flash() { const f = $("#flash"); f.classList.remove("go"); void f.offsetWidth; f.classList.add("go"); }
 
-  // INTRO en dos passos, com una recreativa:
-  // 1r toc = "moneda": activa el so i comença la música (el mòbil no deixa sonar res abans d'un toc)
-  // 2n toc = PREM START. Si el navegador permet l'autoplay, la música ja sona sola i anem directes al START.
-  let coined = false, coinAt = 0;
-  function coinIn(auto) {
-    if (coined) return; coined = true; coinAt = performance.now();
-    if (!auto) { arp([988, 1319], 0.07, "square", 0.08); vibrate(20); }
-    Music.start();
-    const b = $("#start"); b.textContent = "PREM START"; b.classList.add("ready");
+  // INTRO com una recreativa: la màquina està apagada i només es veu la ranura.
+  // 1r toc = moneda (activa el so: el mòbil no deixa sonar res abans d'un toc) -> s'encén la pantalla CRT,
+  // surt GERYVERSE i comença la música. 2n toc = PREM START.
+  let coined = false, coinAt = Infinity;
+  function coinIn() {
+    if (coined) return; coined = true;
+    const I = $("#intro");
+    I.classList.add("drop"); playSfx("sfx_coin", 0.9); vibrate(15);
+    setTimeout(() => { I.classList.add("power"); playSfx("sfx_power", 0.55); vibrate([15, 40, 25]); }, 600);
+    setTimeout(() => { I.classList.add("on"); Music.start(); coinAt = performance.now(); }, 1150);
   }
-  try {   // intent d'autoplay en carregar (escriptori, alguns Android)
-    initAudio();
-    ctx.resume().then(() => { if (ctx.state === "running" && screen === "intro") coinIn(true); }).catch(() => {});
-  } catch (e) {}
+  try { initAudio(); ["sfx_coin", "sfx_power"].forEach(loadVoice); } catch (e) {}   // precàrrega
 
   function start() {
     if (screen !== "intro") return;
     unlock();
-    if (!coined) { coinIn(false); return; }
-    if (performance.now() - coinAt < 350) return;   // evita que un doble toc es salti la intro
+    if (!coined) { coinIn(); return; }
+    if (performance.now() - coinAt < 350) return;   // pantalla encara encenent-se, o doble toc
     whoosh(); arp([392, 523, 659, 784, 1046], 0.06);
     vibrate(30);
     flash();

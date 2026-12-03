@@ -28,7 +28,7 @@ window.GERYS = [
     bio: "Va passar deu anys meditant sota el Mont Fuji per aprendre una sola tècnica: aturar un xut de revés. Parla poc, mira molt, i quan li marquen un gol fluix sembla que estigui a punt de fer-se l'harakiri amb el stick.",
     stats: [["HONOR", 10], ["ZEN", 9], ["KATANA", 8], ["PARAULES / MINUT", 1]],
     move: "Tall del Mont Fuji — Talla el xut en dues meitats",
-    line: "[calm] La defensa és el meu camí. La porteria no caurà mai. Companys... mantingueu la posició. La victòria és només per als que no abandonen el seu honor.",
+    line: "[calm] {La defensa és el meu camí. La porteria no caurà mai. Companys, mantingueu la posició: la victòria és només per als que no abandonen el seu honor.|守りこそ、我が道。このゴールは決して落ちない。仲間よ、持ち場を守れ。勝利は、誇りを捨てぬ者にのみ訪れる。}",
   },
   {
     id: "diva", name: "GERARD SLAYNE", title: "La Diva", cls: "Mag · Glamour",
@@ -52,7 +52,7 @@ window.GERYS = [
     bio: "Va començar venent cromos al pati i ara controla tot el pavelló. No aixeca mai la veu: quan G-Money arqueja una cella, la defensa ja sap què ha de fer. La porteria és el seu block i aquí no entra ningú sense permís.",
     stats: [["RESPECTE", 10], ["BLING", 10], ["CALMA", 9], ["PRESSA", 0]],
     move: "Pluja de Bitllets — Suborna la bola perquè no entri",
-    line: "[calm] Yo... listen up, my people. Aquesta porteria és el meu block, you feel me? Aquí no entra ningú sense el meu permís. Respect the boss.",
+    line: "[calm] Yo... listen up, my people. This goal is my block, you feel me? Nobody gets in without my permission. Respect the boss.",
   },
   {
     id: "romantic", name: "GERARD LUST", title: "El Sensual", cls: "Encantador · Nocturn",
@@ -76,7 +76,7 @@ window.GERYS = [
     bio: "Va arribar al partit en un 4x4 blanc travessant les dunes, amb el seu falcó a l'espatlla. No s'altera mai: si li marquen, diu «inshallah» i continua. Considera la porteria el seu palau i els defenses, els seus súbdits.",
     stats: [["AUTORITAT", 10], ["PETROLI", 10], ["CALMA", 10], ["INSHALLAHS", 10, "∞"]],
     move: "Tempesta de Sorra — Ningú veu la bola, ni ell",
-    line: "[calm] Salam aleikum, {germans|jermans}. Yallah, tranquils: la porteria del Sultà està protegida. [confident] Avui no passa ni una bola... inshallah!",
+    line: "[calm] {Salam aleikum, germans. Tranquils: la porteria del Sultà està protegida. Avui no passa ni una bola... inshallah!|السلام عليكم يا إخوتي. اطمئنوا، مرمى السلطان محمي. اليوم لن تمر ولا كرة واحدة... إن شاء الله!}",
   },
   {
     id: "anime", name: "GERARD-CHAN", title: "La Noia Otaku", cls: "Màgica · Kawaii",
@@ -92,7 +92,7 @@ window.GERYS = [
     bio: "Esmorza espresso, dina carbonara i sopa amb amenaces velades. Va arribar al Colosseu en Vespa i va declarar la porteria territori de la famiglia. Si la bola passa, algú haurà de donar moltes explicacions.",
     stats: [["FAMIGLIA", 10], ["GESTICULACIÓ", 10], ["PIZZA", 10], ["PERDÓ", 0]],
     move: "La Mano Italiana — Ma cosa fai?! I la bola es fa enrere",
-    line: "[sighs] Mamma mia... ma cosa fate, ragazzi? Aquesta porteria è mia, capisci? La famiglia defensa, la famiglia protegeix. [shouting] Andiamo!",
+    line: "[sighs] Mamma mia... ma cosa fate, ragazzi? Questa porta è mia, capisci? La famiglia difende, la famiglia protegge. [shouting] Andiamo!",
   },
   {
     id: "mariachi", name: "GERARDITO MARTÍNEZ", title: "El Patrón", cls: "Festa · Leyenda",
