@@ -23,8 +23,9 @@
     analyser = ctx.createAnalyser(); analyser.fftSize = 64;
     master.connect(analyser); analyser.connect(ctx.destination);
     G.forEach((g) => loadVoice(g.id));
-    eqLoop();
+    if (!eqOn) { eqOn = true; eqLoop(); }
   }
+  let eqOn = false, wasHidden = false;
   // desbloqueja l'àudio (s'ha de cridar dins d'un toc): iOS demana un buffer buit + resume
   function unlock() {
     initAudio();
@@ -33,9 +34,28 @@
     if (ctx.state !== "running") ctx.resume();
   }
   // si el mòbil suspèn l'àudio (bloqueig de pantalla, trucada...), el reprenem al següent toc
-  const resume = () => { if (ctx && ctx.state !== "running") ctx.resume(); };
-  document.addEventListener("touchend", resume, { passive: true });
-  document.addEventListener("click", resume);
+  // En tornar d'una altra app, l'iPhone pot deixar l'àudio "interromput" i no reprendre'l mai més:
+  // en aquest cas el tornem a crear de zero, dins del primer toc (perquè iOS el deixi sonar).
+  function rebuildAudio() {
+    const old = ctx;
+    try { if (current) { current.onended = null; current.stop(); } } catch (e) {}
+    current = null; ctx = null;
+    Music.reset(); sfxOn.clear();
+    for (const k in buffers) delete buffers[k];          // es tornen a descodificar (venen de la memòria cau)
+    try { old && old.close(); } catch (e) {}
+    unlock();
+    ["sfx_coin", "sfx_power", "intro", "sfx_horn", "sfx_crowd"].forEach(loadVoice);
+    if (coined) Music.start();
+  }
+  const resume = () => {
+    if (!ctx || ctx.state === "running") { wasHidden = false; return; }
+    if (wasHidden || ctx.state === "interrupted") { wasHidden = false; rebuildAudio(); return; }
+    ctx.resume();
+  };
+  // en captura: s'executa abans que el carrusel o els botons intentin fer sonar res
+  document.addEventListener("pointerup", resume, { capture: true });
+  document.addEventListener("touchend", resume, { passive: true, capture: true });
+  document.addEventListener("click", resume, { capture: true });
 
   // les frases poden portar etiquetes de veu tipus [whispers] (no es mostren)
   // i {text|pronúncia}: a la pantalla surt "text", la veu diu "pronúncia"
@@ -202,7 +222,8 @@
       out.gain.setTargetAtTime(down ? 0.035 : 0.16, ctx.currentTime, down ? 0.05 : 0.4);
     }
     function toggle() { on = !on; on ? start() : stop(); return on; }
-    return { start, stop, duck, toggle, get on() { return on; } };
+    function reset() { clearInterval(timer); playing = false; out = null; noise = null; }   // l'àudio s'ha recreat
+    return { start, stop, duck, toggle, reset, get on() { return on; } };
   })();
 
   // equalitzador que es mou amb la veu
@@ -381,7 +402,6 @@
     else go(nearest(i));
   });
 
-  $("#replay").onclick = () => { playVoice(G[idx].id); pop(); vibrate(10); };
 
   let spinning = false;
   $("#random").onclick = () => {
@@ -463,19 +483,21 @@
   // mòbil bloquejat o canvi d'app: atura la música; en tornar, la reprèn
   document.addEventListener("visibilitychange", () => {
     if (!ctx) return;
-    if (document.hidden) { Music.stop(); stopVoice(); }
-    else if (coined) { resume(); Music.start(); }
+    if (document.hidden) { wasHidden = true; Music.stop(); stopVoice(); }
+    else if (coined) {
+      // Android/escriptori: normalment es pot reprendre sol; si no, es refà al primer toc
+      ctx.resume().then(() => { if (ctx.state === "running") wasHidden = false; }).catch(() => {});
+      Music.start();
+    }
   });
   $("#intro").addEventListener("click", start);
 
-  function choose() {
+  // PERFIL: la fitxa del personatge (opcional; des d'aquí també es pot anar a jugar)
+  function openProfile() {
     const g = G[idx];
     const keep = isPlaying(g.id);   // si encara parla, que acabi la frase
     if (!keep) stopVoice();
-    arp([523, 659, 784, 1046, 1318], 0.05, "sawtooth", 0.05);
-    vibrate([30, 30, 60]);
-    flash();
-    document.body.classList.remove("shake"); void document.body.offsetWidth; document.body.classList.add("shake");
+    whoosh(); vibrate(12);
     $("#ch-img").style.backgroundImage = `url(img/${g.id}.webp)`;
     $("#ch-name").textContent = g.name;
     $("#ch-epithet").textContent = g.title;
@@ -488,32 +510,37 @@
     $("#ch-scroll").scrollTop = 0;
     show("chosen");
     renderStats($("#ch-stats"), g);
-    const r = $("#ch-ready"); r.classList.remove("go"); void r.offsetWidth; r.classList.add("go");
     history.pushState({ chosen: true }, "");
     if (keep) speaking(true, g);
   }
   function back() {
-    if (screen === "game") {           // del joc tornem a la fitxa
+    if (screen === "game") {           // del joc tornem d'on veníem (selecció o perfil)
       window.Game && window.Game.exit();
       stopVoice(); blip(330, 0.08); flash();
-      show("chosen");
+      show(gameFrom);
       return;
     }
     if (screen !== "chosen") return;
     stopVoice(); blip(330, 0.08); flash();
     show("select");
   }
-  $("#choose").onclick = () => { if (!spinning) choose(); };
-  $("#ch-play").onclick = () => { playVoice(G[idx].id); vibrate(10); };
-  $("#ch-back").onclick = () => history.back();
-  $("#ch-game").onclick = () => {
+  // JUGA: del carrusel directament als penals
+  let gameFrom = "select";
+  function play() {
+    if (spinning) return;
     // si el joc no s'ha carregat (p.ex. el mòbil tenia fitxers antics guardats), recarreguem
     if (!window.Game || !window.PX || !window.GK) { location.replace(location.pathname + "?r=" + Date.now()); return; }
-    stopVoice(); whoosh(); flash(); vibrate(25);
+    gameFrom = screen === "chosen" ? "chosen" : "select";
+    stopVoice(); arp([523, 659, 784, 1046, 1318], 0.05, "sawtooth", 0.05); whoosh(); flash(); vibrate([30, 30, 60]);
     history.pushState({ game: true }, "");
     show("game");
     window.Game.start(G[idx]);
-  };
+  }
+  $("#choose").onclick = play;
+  $("#profile").onclick = () => { if (!spinning) openProfile(); };
+  $("#ch-play").onclick = () => { playVoice(G[idx].id); vibrate(10); };
+  $("#ch-back").onclick = () => history.back();
+  $("#ch-game").onclick = play;
   // botó/gest "enrere" del mòbil: torna enrere dins la web en lloc de sortir-ne
   window.addEventListener("popstate", back);
 
