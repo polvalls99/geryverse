@@ -12,7 +12,7 @@ window.GERYS = [
     bio: "El Gerard de cada partit. Viu a la porteria i allà dins tot és culpa dels altres: si li marquen, és del defensa; si no li marquen, és mèrit seu. Ha cridat més «calvo» que aturades ha fet, i això que en fa moltes.",
     stats: [["MALA LLET", 10], ["PACIÈNCIA", 1], ["«CALVOS» / PARTIT", 10, "∞"], ["AUTOCRÍTICA", 0]],
     move: "CALVOOO! — Crit sònic que paralitza tota la defensa",
-    line: "[shouting] {CALVOOO|CALVUUU}! Però què fas, tio?! Ets un puto NPC! Defenses o passeges per la pista? [frustrated] Després em marquen i encara em preguntareu què ha passat!",
+    line: "[shouting] {CALVOOO|CALVUUU}! Però què fas, tio?! Ets un puto {NPC|ene pe ce}! Defenses o passeges per la pista? [frustrated] Després em marquen i encara em preguntareu què ha passat!",
   },
   {
     id: "angel", name: "GERARD GOODGUY", title: "L'Ànima de l'Equip", cls: "Suport · Llegendari",

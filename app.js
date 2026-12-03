@@ -5,7 +5,7 @@
   const root = document.documentElement;
   const vibrate = (ms) => { try { navigator.vibrate && navigator.vibrate(ms); } catch (e) {} };
 
-  let idx = Math.floor(Math.random() * N); // personatge seleccionat (enter)
+  let idx = 0; // personatge seleccionat (enter): sempre comença pel #01
   let pos = idx;                            // posició contínua del carrusel (float)
   let screen = "intro";
 
