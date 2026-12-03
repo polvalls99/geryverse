@@ -17,6 +17,7 @@
 //              l'anava a parar (errada), 'any' = sempre. Per defecte: les que
 //              salven fan de rescat i les que regalen gol fan d'errada.
 //  onGoal / onSave: reacció quan li fas gol / quan l'atura
+//  lines.final: frase de final de partit segons el resultat (humil 4-5 gols, win 3, lose 2, wall 0-1)
 //  lines:   frases (text) — si existeix audio/<id>_gol.mp3 o
 //           audio/<id>_parada.mp3 també sona l'àudio
 // ============================================================
@@ -33,6 +34,7 @@ window.GK = {
     lines: {
       save: ["[shouting] Aquesta és casa meva, {calvo|calvu}!", "Per això soc el millor, NPC!", "[laughs] Ni amb dos intents, tio!"],
       goal: ["[shouting] {CALVOOO|CALVUUU}! On és la defensa?!", "[frustrated] Però què fas, tio?! NPC!", "[angry] La culpa és vostra, eh!"],
+      final: { humil: "[shouting] {CALVOOO|CALVUUU}! M'has humiliat, però la culpa és de la defensa!", win: "[frustrated] Tres gols... i ningú m'ha ajudat, eh!", lose: "[laughs] Dos golets i prou. Per això soc el millor.", wall: "[shouting] T'he rebentat, NPC! Aquesta és casa meva!" },
     },
   },
 
@@ -48,6 +50,7 @@ window.GK = {
     lines: {
       save: ["[apologetic] Ai, perdona! No volia parar-la!", "[nervous] Uf, ha sigut sense voler! La següent entra, segur!"],
       goal: ["[excited] Molt bé! Quin golàs, campió!", "[warmly] Així m'agrada! Ets un crack!", "[laughs] Ai, mira... com que soc bona persona..."],
+      final: { humil: "[excited] Quina humiliació més bonica! Estic orgullós de tu!", win: "[warmly] Has guanyat! T'ho mereixes, campió!", lose: "[apologetic] Ai, perdona... he guanyat sense voler.", wall: "[nervous] Ui... t'ho he parat tot. Ho sento moltíssim!" },
     },
   },
 
@@ -63,6 +66,7 @@ window.GK = {
     lines: {
       save: ["[calm] El meu honor està intacte.", "[calm] Mamotta. Protegit.", "[calm] La porteria no caurà mai."],
       goal: ["[sighs] Deshonor...", "[sad] El meu mestre estaria decebut.", "[calm] Meditaré sobre aquest gol."],
+      final: { humil: "[sad] Deshonor absolut. Em retiro a la muntanya.", win: "[calm] Has lluitat amb honor. Avui, la victòria és teva.", lose: "[calm] Bona batalla. Però la porteria resisteix.", wall: "[calm] Ni un sol cop. El camí del samurai és invencible." },
     },
   },
 
@@ -78,6 +82,7 @@ window.GK = {
     lines: {
       save: ["[sarcastic] Ni un cabell fora de lloc, amor.", "[confident] Slay, cuca. Slay.", "[sarcastic] Això és talent, cuca."],
       goal: ["[shouting] Perdona?! M'has despentinat!", "[sarcastic] Aquesta bola no estava a l'altura.", "[angry] Ni t'atreveixis a celebrar-ho."],
+      final: { humil: "[shouting] Tants gols?! Això és un atac al meu outfit!", win: "[sarcastic] Has guanyat, amor. Gaudeix-ho, que no tornarà a passar.", lose: "[confident] He guanyat sense despentinar-me. Slay.", wall: "[laughs] Ni una, cuca. Això és talent pur." },
     },
   },
 
@@ -95,6 +100,7 @@ window.GK = {
     lines: {
       save: ["[shouting] GG EZ!", "[laughs] Skill issue, bro.", "[sarcastic] Noob detectat."],
       goal: ["[shouting] LAG! Ha sigut lag!", "[frustrated] Reporta! És hack!", "[frustrated] El servidor va fatal!"],
+      final: { humil: "[shouting] Això és hack! Reporta'l! Reporta'l!", win: "[frustrated] Ha sigut lag tota la partida, que consti.", lose: "[laughs] GG, bro. Skill issue.", wall: "[shouting] GG EZ! T'he rebentat, noob!" },
     },
   },
 
@@ -110,6 +116,7 @@ window.GK = {
     lines: {
       save: ["[calm] Respect the boss.", "[calm] Aquí no entra ningú sense permís.", "[laughs] You feel me?"],
       goal: ["[calm] Yo... això ho pagaràs.", "[calm] Algú parlarà amb el teu advocat.", "[calm] No passa res. Ho apunto."],
+      final: { humil: "[calm] Tants gols al meu block... algú ho pagarà, you feel me?", win: "[calm] Has guanyat. Respect. Però no t'hi acostumis.", lose: "[calm] El boss guanya. Com sempre.", wall: "[laughs] Aquí no entra ningú. Respect the boss." },
     },
   },
 
@@ -125,6 +132,7 @@ window.GK = {
     lines: {
       save: ["[whispers] Sabia que vindries cap a mi...", "[whispers] Tan previsible... i tan bonic.", "[whispers] Shh... no diguis res."],
       goal: ["[whispers] Has entrat... al meu cor.", "[sighs] Ho has fet amb tanta passió...", "[sad] M'has trencat... la porteria."],
+      final: { humil: "[whispers] M'has humiliat... i m'ha agradat.", win: "[whispers] Has guanyat... i també el meu cor.", lose: "[whispers] Tranquil·la... perdre contra mi també és bonic.", wall: "[whispers] Shh... ni una. Ja t'he dit que avui estava guapo." },
     },
   },
 
@@ -140,6 +148,7 @@ window.GK = {
     lines: {
       save: ["[laughs] Tranquil·la, princesa, és normal.", "[excited] Cava per a tothom!", "[confident] Irresistible, ho sé."],
       goal: ["[laughs] Estava saludant una fan...", "[frustrated] Ei, no compta, estava ocupat!", "[sighs] Ha sigut un gol per amor."],
+      final: { humil: "[laughs] M'has humiliat, però el meu número segueix disponible.", win: "[sighs] Has guanyat perquè estava saludant les fans.", lose: "[laughs] Guanyo jo, princesa. Com sempre.", wall: "[confident] Ni una. Irresistible fins i tot a la porteria." },
     },
   },
 
@@ -155,6 +164,7 @@ window.GK = {
     lines: {
       save: ["[confident] Inshallah, la bola és meva.", "[excited] Yallah! El Sultà no falla.", "[calm] Tranquils, nois... el Sultà és aquí."],
       goal: ["[sighs] Mektub... estava escrit.", "[calm] Tranquil, khuya... inshallah la següent.", "[sighs] El falcó estava dormint."],
+      final: { humil: "[sighs] Mektub... el Sultà ha estat humiliat.", win: "[calm] Has guanyat, khuya. Inshallah, la revenja.", lose: "[confident] Yallah! El Sultà guanya, inshallah.", wall: "[excited] Ni una bola! El Sultà és el rei del desert!" },
     },
   },
 
@@ -170,6 +180,7 @@ window.GK = {
     lines: {
       save: ["[excited] Yatta!! L'he parat, onii-chan!", "[excited] Kyaa! Soc invencible!", "[excited] Ganbatte, Gerard-chan!"],
       goal: ["[sad] Uwaaa... dolent!", "[pouting] Onii-chan, no siguis dolent!", "[angry] Baka! Baka! Baka!"],
+      final: { humil: "[sad] Uwaaa! Onii-chan, ets molt dolent! Baka!", win: "[pouting] Has guanyat... però no t'ho perdono, onii-chan!", lose: "[excited] Yatta! He guanyat, onii-chan!", wall: "[excited] Kyaaa! Ni una! Soc invencible!" },
     },
   },
 
@@ -187,6 +198,7 @@ window.GK = {
     lines: {
       save: ["[confident] Capisci? Questa è casa mia!", "[excited] Mamma mia, che parata!", "[shouting] La famiglia protegeix!"],
       goal: ["[angry] Ma cosa fai?! Vergogna!", "[sighs] Qualcuno dovrà spiegarmi...", "[sad] Mamma mia... che disastro."],
+      final: { humil: "[angry] Mamma mia, che vergogna! La famiglia no ho perdonarà.", win: "[sighs] Hai vinto... però qualcuno dovrà spiegarmi cosa è successo.", lose: "[confident] Capisci? Questa è casa mia.", wall: "[shouting] Niente! La famiglia protegeix! Andiamo!" },
     },
   },
 
@@ -204,6 +216,7 @@ window.GK = {
     lines: {
       save: ["[excited] ¡Ándale! ¡Aquí no pasa nada, güey!", "[excited] ¡Ay ay ay, qué paradón!", "[shouting] ¡Que viva el Gerardito!"],
       goal: ["[shouting] ¡No manches, güey!", "[laughs] ¡Otro tequila, por favor!", "[excited] ¡Ay, mamacita, qué golazo!"],
+      final: { humil: "[shouting] ¡No manches, güey! ¡Me has humillado! ¡Otro tequila!", win: "[laughs] ¡Ganaste, compadre! ¡Pero la fiesta sigue!", lose: "[excited] ¡Ándale! ¡Gana el Gerardito!", wall: "[shouting] ¡Ni una, güey! ¡Que viva el Gerardito, cabrones!" },
     },
   },
 };

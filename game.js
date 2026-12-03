@@ -357,7 +357,8 @@
 
     const fxX = L.cx, fxY = L.gT + L.gH * 0.35;
     if (isGoal) {
-      showBig("GOOOL!", "goal"); GV.flash(); shake(); GV.vibrate([40, 40, 80]); sfx.cheer();
+      showBig("GOOOL!", "goal"); GV.flash(); shake(); GV.vibrate([40, 40, 80]);
+      GV.playSfx("sfx_horn", 0.55); GV.playSfx("sfx_crowd", 0.7);
       const r = cfg.onGoal; if (r) { if (!d.special || d.act === "aside") act(r.act, 1600); burst(r.burst, fxX, fxY, 9); }
       sayLine("goal", "gol");
     } else {
@@ -402,19 +403,19 @@
     state = "end";
     renderDots();
     const saves = SHOTS - goals;
-    const [title, cls] =
-      goals >= 4 ? ["HUMILIACIÓ TOTAL 🔥", "win"] :
-      goals === 3 ? ["HAS GUANYAT 🏆", "win"] :
-      goals === 2 ? ["GUANYA EL PORTER 🧤", "lose"] :
-      ["MURALLA ABSOLUTA 🧱", "lose"];
+    const [title, cls, tier] =
+      goals >= 4 ? ["HUMILIACIÓ TOTAL 🔥", "win", "humil"] :
+      goals === 3 ? ["HAS GUANYAT 🏆", "win", "win"] :
+      goals === 2 ? ["GUANYA EL PORTER 🧤", "lose", "lose"] :
+      ["MURALLA ABSOLUTA 🧱", "lose", "wall"];
     $("#g-end-face").src = sprite.head;
     $("#g-end-title").textContent = title;
     $("#g-end-title").className = "g-end-title " + cls;
     $("#g-end-score").innerHTML = `<b>${goals}</b> GOLS · <b>${saves}</b> ATURADES`;
     endEl.classList.add("on");
-    if (cls === "win") sfx.cheer(); else sfx.sad();
+    if (cls === "win") { sfx.cheer(); GV.playSfx("sfx_crowd", 0.6); } else sfx.sad();
     await wait(700);
-    if (state === "end") GV.playVoice(ch.id);
+    if (state === "end") GV.playVoice(`${ch.id}_final_${tier}`);   // frase curta segons el resultat
   }
 
   /* ================= GESTOS ================= */
@@ -472,6 +473,7 @@
     shotN = 0; goals = 0; results = []; used = {}; runId++;
     fx.innerHTML = ""; label.classList.remove("on"); bubble.classList.remove("on");
     cfg.lines.goal.forEach((_, i) => GV.loadVoice(`${ch.id}_gol${i + 1}`)); cfg.lines.save.forEach((_, i) => GV.loadVoice(`${ch.id}_parada${i + 1}`));
+    ["sfx_horn", "sfx_crowd", ...Object.keys(cfg.lines.final || {}).map((t) => `${ch.id}_final_${t}`)].forEach(GV.loadVoice);
     requestAnimationFrame(() => {
       layout();
       gkEl.style.transition = "none"; gkEl.style.transform = "none"; pose = { x: 0, y: 0, rot: 0 };

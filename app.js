@@ -64,6 +64,16 @@
       src.onended = () => { if (current === src) { current = null; speaking(false); Music.duck(false); } };
     });
   }
+  // efectes gravats (sirena, públic...): sonen per sobre, sense tallar la veu
+  function playSfx(id, vol = 1, delay = 0) {
+    if (!ctx) return;
+    loadVoice(id).then((buf) => {
+      if (!buf) return;
+      const src = ctx.createBufferSource(), g = ctx.createGain();
+      g.gain.value = vol; src.buffer = buf; src.connect(g); g.connect(master);
+      src.start(ctx.currentTime + delay);
+    });
+  }
   function stopVoice() {
     voiceToken++;
     speaking(false);
@@ -461,7 +471,7 @@
   // API per al joc de penals (game.js)
   window.GV = {
     get ctx() { return ctx; }, get screen() { return screen; },
-    playVoice, stopVoice, loadVoice, clean, blip, arp, whoosh, vibrate, flash, Music,
+    playVoice, stopVoice, loadVoice, playSfx, clean, blip, arp, whoosh, vibrate, flash, Music,
   };
 
   // pre-render inicial (sense so)
