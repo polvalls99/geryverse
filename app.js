@@ -45,7 +45,7 @@
   let voiceToken = 0;
   const speaking = (on, g) => {
     const sub = $("#sub");
-    if (on && screen === "select") { sub.textContent = g.line; sub.classList.add("on"); }
+    if (on && g && screen === "select") { sub.textContent = g.line; sub.classList.add("on"); }
     else sub.classList.remove("on");
     $("#ch-quote").classList.toggle("speaking", !!on && screen === "chosen");
   };
@@ -302,7 +302,7 @@
     if (!drag.moved) {
       if (Math.abs(dx) < 6) return;
       drag.moved = true;
-      stage.setPointerCapture(e.pointerId);
+      try { stage.setPointerCapture(e.pointerId); } catch (err) {}
       track.classList.add("dragging");
       stopVoice();
     }
@@ -431,6 +431,12 @@
     setTimeout(() => playVoice(g.id), 300);
   }
   function back() {
+    if (screen === "game") {           // del joc tornem a la fitxa
+      window.Game && window.Game.exit();
+      stopVoice(); blip(330, 0.08); flash();
+      show("chosen");
+      return;
+    }
     if (screen !== "chosen") return;
     stopVoice(); blip(330, 0.08); flash();
     show("select");
@@ -438,8 +444,20 @@
   $("#choose").onclick = () => { if (!spinning) choose(); };
   $("#ch-play").onclick = () => { playVoice(G[idx].id); vibrate(10); };
   $("#ch-back").onclick = () => history.back();
-  // botó/gest "enrere" del mòbil: torna al carrusel en lloc de sortir de la web
+  $("#ch-game").onclick = () => {
+    stopVoice(); whoosh(); flash(); vibrate(25);
+    history.pushState({ game: true }, "");
+    show("game");
+    window.Game.start(G[idx]);
+  };
+  // botó/gest "enrere" del mòbil: torna enrere dins la web en lloc de sortir-ne
   window.addEventListener("popstate", back);
+
+  // API per al joc de penals (game.js)
+  window.GV = {
+    get ctx() { return ctx; }, get screen() { return screen; },
+    playVoice, stopVoice, loadVoice, blip, arp, whoosh, vibrate, flash, Music,
+  };
 
   // pre-render inicial (sense so)
   layout(); paint();

@@ -81,15 +81,53 @@
     </div>
   </div>
   <div class="ch-actions">
-    <button id="ch-back" class="btn ghost">↺ CANVIA</button>
-    <button id="ch-play" class="btn main">🔊 ESCOLTA</button>
+    <button id="ch-back" class="btn ghost icon" aria-label="Canvia de Gery">↺</button>
+    <button id="ch-play" class="btn ghost icon" aria-label="Escolta">🔊</button>
+    <button id="ch-game" class="btn main">🏒 PENALS</button>
   </div>
   <div class="ch-ready" id="ch-ready">READY?</div>
+</section>
+
+<!-- GAME: tanda de penals -->
+<section id="game" class="screen">
+  <div class="g-scene" id="g-scene">
+    <div class="g-arena"><div class="g-banner">GERYVERSE ARENA</div></div>
+    <svg class="g-floor" id="g-floor"></svg>
+    <div class="g-goal" id="g-goal"><div class="g-net" id="g-net"></div></div>
+    <div class="gk" id="gk"><div class="gk-in" id="gk-in"></div></div>
+    <div class="g-fx" id="g-fx"></div>
+    <div class="g-ball" id="g-ball"></div>
+    <div class="g-bubble" id="g-bubble"></div>
+    <div class="g-label" id="g-label"></div>
+    <div class="g-big" id="g-big"></div>
+    <div class="g-hint" id="g-hint">👆 LLISCA CAP A LA PORTERIA</div>
+  </div>
+  <div class="g-hud">
+    <button class="g-x" id="g-exit" aria-label="Surt">✕</button>
+    <div class="g-who"><img id="g-face" alt=""><div><b id="g-name"></b><span>PORTER</span></div></div>
+    <div class="g-score"><b id="g-goals">0</b><span>GOLS</span></div>
+  </div>
+  <div class="g-dots" id="g-dots"></div>
+  <div class="g-end" id="g-end">
+    <div class="g-end-card">
+      <div class="g-end-tag">FINAL DE LA TANDA</div>
+      <img class="g-end-face" id="g-end-face" alt="">
+      <div class="g-end-title" id="g-end-title"></div>
+      <div class="g-end-score" id="g-end-score"></div>
+      <blockquote class="g-end-quote" id="g-end-quote"></blockquote>
+      <div class="g-end-actions">
+        <button class="btn ghost" id="g-back">↩ FITXA</button>
+        <button class="btn main" id="g-again">🔁 TORNA-HI</button>
+      </div>
+    </div>
+  </div>
 </section>
 
 <div id="flash"></div>
 <div id="rotate"><div>📱</div>Gira el mòbil</div>
 <script src="data.js"></script>
 <script src="app.js"></script>
+<script src="game-data.js"></script>
+<script src="game.js"></script>
 </body>
 </html>
