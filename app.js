@@ -22,11 +22,15 @@
     master = ctx.createGain(); master.gain.value = 1;
     analyser = ctx.createAnalyser(); analyser.fftSize = 64;
     master.connect(analyser); analyser.connect(ctx.destination);
-    // iOS antic: desbloqueja l'àudio amb un buffer buit dins el gest
-    const b = ctx.createBuffer(1, 1, 22050), s = ctx.createBufferSource();
-    s.buffer = b; s.connect(ctx.destination); s.start(0);
     G.forEach((g) => loadVoice(g.id));
     eqLoop();
+  }
+  // desbloqueja l'àudio (s'ha de cridar dins d'un toc): iOS demana un buffer buit + resume
+  function unlock() {
+    initAudio();
+    const b = ctx.createBuffer(1, 1, 22050), s = ctx.createBufferSource();
+    s.buffer = b; s.connect(ctx.destination); s.start(0);
+    if (ctx.state !== "running") ctx.resume();
   }
   // si el mòbil suspèn l'àudio (bloqueig de pantalla, trucada...), el reprenem al següent toc
   const resume = () => { if (ctx && ctx.state !== "running") ctx.resume(); };
@@ -405,9 +409,26 @@
   }
   function flash() { const f = $("#flash"); f.classList.remove("go"); void f.offsetWidth; f.classList.add("go"); }
 
+  // INTRO en dos passos, com una recreativa:
+  // 1r toc = "moneda": activa el so i comença la música (el mòbil no deixa sonar res abans d'un toc)
+  // 2n toc = PREM START. Si el navegador permet l'autoplay, la música ja sona sola i anem directes al START.
+  let coined = false, coinAt = 0;
+  function coinIn(auto) {
+    if (coined) return; coined = true; coinAt = performance.now();
+    if (!auto) { arp([988, 1319], 0.07, "square", 0.08); vibrate(20); }
+    Music.start();
+    const b = $("#start"); b.textContent = "PREM START"; b.classList.add("ready");
+  }
+  try {   // intent d'autoplay en carregar (escriptori, alguns Android)
+    initAudio();
+    ctx.resume().then(() => { if (ctx.state === "running" && screen === "intro") coinIn(true); }).catch(() => {});
+  } catch (e) {}
+
   function start() {
     if (screen !== "intro") return;
-    initAudio(); resume();
+    unlock();
+    if (!coined) { coinIn(false); return; }
+    if (performance.now() - coinAt < 350) return;   // evita que un doble toc es salti la intro
     whoosh(); arp([392, 523, 659, 784, 1046], 0.06);
     vibrate(30);
     flash();
@@ -428,7 +449,7 @@
   document.addEventListener("visibilitychange", () => {
     if (!ctx) return;
     if (document.hidden) { Music.stop(); stopVoice(); }
-    else if (screen !== "intro") { resume(); Music.start(); }
+    else if (coined) { resume(); Music.start(); }
   });
   $("#intro").addEventListener("click", start);
 

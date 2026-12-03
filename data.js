@@ -42,7 +42,7 @@ window.GERYS = [
     id: "gamer", name: "GERARD.exe", title: "El Gamer", cls: "Tryhard · Ranked",
     color: "#9b6bff",
     bio: "Dorm tres hores, beu quatre Monsters i té zero victòries confirmades. Quan li marquen no és culpa seva: és lag, és el servidor, és el matchmaking. La seva cadira gaming val més que el seu cotxe.",
-    stats: [["APM", 9], ["EXCUSES", 10], ["PING", 10, "300ms"], ["HA TOCAT GESPA", 0]],
+    stats: [["APM", 9], ["EXCUSES", 10], ["PING", 10, "300ms"], ["HA TOCAT PISTA", 0]],
     move: "Rage Quit — Alt+F4 a la vida real",
     line: "[frustrated] Nah, nah, nah... això és lag, tio! Impossible! L'àrbitre té un ping de tres-cents! [shouting] Reporta'l i reiniciem la partida, que això no és normal!",
   },
