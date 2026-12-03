@@ -305,11 +305,23 @@
     const nm = $("#name");
     nm.textContent = g.name; nm.classList.remove("in"); void nm.offsetWidth; nm.classList.add("in");
     renderStats($("#stats"), g);
+    fillProfile(g);
     thumbs.forEach((t, i) => t.classList.toggle("on", i === idx));
     const t = thumbs[idx];
     roster.scrollTo({ left: t.offsetLeft - roster.clientWidth / 2 + t.clientWidth / 2, behavior: "smooth" });
   }
 
+  // perfil de sota (es veu lliscant cap avall a la selecció)
+  function fillProfile(g) {
+    $("#sp-num").textContent = `#${String(G.indexOf(g) + 1).padStart(2, "0")}`;
+    $("#sp-cls").textContent = g.cls;
+    $("#sp-name").textContent = g.name;
+    $("#sp-epithet").textContent = g.title;
+    $("#sp-bio").textContent = g.bio;
+    const [mv, ...desc] = g.move.split(" — ");
+    $("#sp-move").innerHTML = `${mv}<small>${desc.join(" — ")}</small>`;
+    $("#sp-quote").textContent = `“${clean(g.line)}”`;
+  }
   function renderStats(el, g) {
     el.innerHTML = g.stats
       .map(([k, v, txt]) => `<span>${k}</span><div class="bar"><i></i></div><b>${txt ?? v}</b>`).join("");
@@ -537,7 +549,9 @@
     window.Game.start(G[idx]);
   }
   $("#choose").onclick = play;
-  $("#profile").onclick = () => { if (!spinning) openProfile(); };
+  $("#sp-play").onclick = play;
+  $("#replay").onclick = () => { playVoice(G[idx].id); pop(); vibrate(10); };
+  $("#sel-more").onclick = () => { $("#select").scrollTo({ top: $("#sel-profile").offsetTop - 8, behavior: "smooth" }); vibrate(8); };
   $("#ch-play").onclick = () => { playVoice(G[idx].id); vibrate(10); };
   $("#ch-back").onclick = () => history.back();
   $("#ch-game").onclick = play;
