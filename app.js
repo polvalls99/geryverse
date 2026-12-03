@@ -419,8 +419,9 @@
     I.classList.add("drop"); playSfx("sfx_coin", 0.9); vibrate(15);
     setTimeout(() => { I.classList.add("power"); playSfx("sfx_power", 0.55); vibrate([15, 40, 25]); }, 600);
     setTimeout(() => { I.classList.add("on"); Music.start(); coinAt = performance.now(); }, 1150);
+    setTimeout(() => { if (screen === "intro") playVoice("intro"); }, 1700);   // el Gerard presenta el joc
   }
-  try { initAudio(); ["sfx_coin", "sfx_power"].forEach(loadVoice); } catch (e) {}   // precàrrega
+  try { initAudio(); ["sfx_coin", "sfx_power", "intro"].forEach(loadVoice); } catch (e) {}   // precàrrega
 
   // PORTADA: mur de Gerards de fons + 5 personatges en ventall
   (function buildCover() {
@@ -442,6 +443,7 @@
     unlock();
     if (!coined) { coinIn(); return; }
     if (performance.now() - coinAt < 350) return;   // pantalla encara encenent-se, o doble toc
+    stopVoice();   // talla la presentació
     whoosh(); arp([392, 523, 659, 784, 1046], 0.06);
     vibrate(30);
     flash();
