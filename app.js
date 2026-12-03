@@ -3,24 +3,35 @@
   const N = G.length;
   const $ = (s) => document.querySelector(s);
   const root = document.documentElement;
+  const vibrate = (ms) => { try { navigator.vibrate && navigator.vibrate(ms); } catch (e) {} };
 
-  let idx = Math.floor(Math.random() * N);
+  let idx = Math.floor(Math.random() * N); // personatge seleccionat (enter)
+  let pos = idx;                            // posició contínua del carrusel (float)
   let screen = "intro";
 
   /* ================= AUDIO ================= */
+  // iOS: que soni encara que l'iPhone estigui en mode silenci
+  try { if (navigator.audioSession) navigator.audioSession.type = "playback"; } catch (e) {}
+
   let ctx, master, analyser, current = null;
   const buffers = {};
 
   function initAudio() {
     if (ctx) return;
     ctx = new (window.AudioContext || window.webkitAudioContext)();
-    master = ctx.createGain(); master.gain.value = 0.9;
+    master = ctx.createGain(); master.gain.value = 1;
     analyser = ctx.createAnalyser(); analyser.fftSize = 64;
     master.connect(analyser); analyser.connect(ctx.destination);
-    // carrega totes les veus en segon pla
+    // iOS antic: desbloqueja l'àudio amb un buffer buit dins el gest
+    const b = ctx.createBuffer(1, 1, 22050), s = ctx.createBufferSource();
+    s.buffer = b; s.connect(ctx.destination); s.start(0);
     G.forEach((g) => loadVoice(g.id));
     eqLoop();
   }
+  // si el mòbil suspèn l'àudio (bloqueig de pantalla, trucada...), el reprenem al següent toc
+  const resume = () => { if (ctx && ctx.state !== "running") ctx.resume(); };
+  document.addEventListener("touchend", resume, { passive: true });
+  document.addEventListener("click", resume);
 
   function loadVoice(id) {
     if (buffers[id] !== undefined) return buffers[id];
@@ -36,7 +47,7 @@
     const sub = $("#sub");
     if (on && screen === "select") { sub.textContent = g.line; sub.classList.add("on"); }
     else sub.classList.remove("on");
-    $("#ch-quote").classList.toggle("speaking", on && screen === "chosen");
+    $("#ch-quote").classList.toggle("speaking", !!on && screen === "chosen");
   };
   function playVoice(id) {
     if (!ctx) return;
@@ -58,7 +69,7 @@
   }
 
   // efectes de so sintetitzats (estil arcade)
-  function blip(freq = 660, dur = 0.06, type = "square", vol = 0.08) {
+  function blip(freq = 660, dur = 0.06, type = "square", vol = 0.07) {
     if (!ctx) return;
     const o = ctx.createOscillator(), g = ctx.createGain(), t = ctx.currentTime;
     o.type = type; o.frequency.setValueAtTime(freq, t);
@@ -66,7 +77,7 @@
     g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
     o.connect(g); g.connect(ctx.destination); o.start(t); o.stop(t + dur + 0.02);
   }
-  function arp(notes, step = 0.07, type = "square", vol = 0.07) {
+  function arp(notes, step = 0.07, type = "square", vol = 0.06) {
     notes.forEach((f, i) => setTimeout(() => blip(f, step * 1.4, type, vol), i * step * 1000));
   }
   function whoosh() {
@@ -75,7 +86,7 @@
     for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / len);
     const s = ctx.createBufferSource(), f = ctx.createBiquadFilter(), g = ctx.createGain(), t = ctx.currentTime;
     f.type = "bandpass"; f.frequency.setValueAtTime(400, t); f.frequency.exponentialRampToValueAtTime(4000, t + 0.5);
-    g.gain.value = 0.25; s.buffer = b; s.connect(f); f.connect(g); g.connect(ctx.destination); s.start();
+    g.gain.value = 0.22; s.buffer = b; s.connect(f); f.connect(g); g.connect(ctx.destination); s.start();
   }
 
   // equalitzador que es mou amb la veu
@@ -97,43 +108,46 @@
   }
 
   /* ================= BUILD ================= */
-  const track = $("#track"), roster = $("#roster");
+  const track = $("#track"), roster = $("#roster"), stage = $("#stage");
   const cards = G.map((g, i) => {
     const c = document.createElement("div");
     c.className = "card"; c.style.setProperty("--c", g.color);
     c.innerHTML = `<img src="img/${g.id}.webp" alt="${g.name}" draggable="false"><span class="num">${String(i + 1).padStart(2, "0")}</span>`;
-    c.addEventListener("click", () => {
-      if (dragMoved) return;
-      if (i === idx) { playVoice(G[idx].id); pop(); } else go(i);
-    });
     track.appendChild(c);
     return c;
   });
   const thumbs = G.map((g, i) => {
     const b = document.createElement("button");
     b.setAttribute("aria-label", g.name);
-    b.innerHTML = `<img src="img/${g.id}.webp" alt="" loading="lazy">`;
-    b.addEventListener("click", () => go(i));
+    b.style.setProperty("--c", g.color);
+    b.innerHTML = `<img src="img/${g.id}.webp" alt="">`;
+    b.addEventListener("click", () => go(nearest(i)));
     roster.appendChild(b);
     return b;
   });
 
-  function wrap(d) { // distància circular més curta
-    d = ((d % N) + N) % N;
-    return d > N / 2 ? d - N : d;
-  }
+  const mod = (n) => ((n % N) + N) % N;
+  const wrapF = (d) => { d = mod(d); return d >= N / 2 ? d - N : d; }; // distància circular
+  const nearest = (i) => pos + wrapF(i - pos);                      // destí més curt cap a l'índex i
 
   function layout() {
     cards.forEach((c, i) => {
-      const d = wrap(i - idx), a = Math.abs(d);
-      const x = Math.sign(d) * (a === 0 ? 0 : 72 + (a - 1) * 44);
-      c.style.transform = `translateX(${x}%) translateZ(${-a * 160}px) rotateY(${-Math.sign(d) * Math.min(a, 1) * 32}deg) scale(${a ? 0.82 : 1})`;
-      c.style.zIndex = 100 - a;
-      c.style.opacity = a > 3 ? 0 : 1;
-      c.style.pointerEvents = a > 2 ? "none" : "auto";
-      c.classList.toggle("on", a === 0);
+      const d = wrapF(i - pos), a = Math.abs(d), s = Math.sign(d), k = Math.min(a, 1);
+      const x = s * (a <= 1 ? a * 74 : 74 + (a - 1) * 38);
+      c.style.transform =
+        `translateX(${x}%) translateZ(${-a * 150}px) rotateY(${-s * k * 34}deg) scale(${1 - k * 0.2})`;
+      c.style.zIndex = String(100 - Math.round(a * 10));
+      c.style.opacity = a > 3.2 ? 0 : 1;
+      c.style.filter = `grayscale(${Math.min(a * 1.6, 1)}) brightness(${1 - Math.min(a * 1.4, 1) * 0.7}) contrast(${1 + k * 0.1})`;
+      c.classList.toggle("on", a < 0.5);
     });
-    thumbs.forEach((t, i) => t.classList.toggle("on", i === idx));
+  }
+
+  function setIdx(newIdx) {
+    if (newIdx === idx) return false;
+    idx = newIdx;
+    paint();
+    return true;
   }
 
   function paint() {
@@ -145,6 +159,9 @@
     const nm = $("#name");
     nm.textContent = g.name; nm.classList.remove("in"); void nm.offsetWidth; nm.classList.add("in");
     renderStats($("#stats"), g);
+    thumbs.forEach((t, i) => t.classList.toggle("on", i === idx));
+    const t = thumbs[idx];
+    roster.scrollTo({ left: t.offsetLeft - roster.clientWidth / 2 + t.clientWidth / 2, behavior: "smooth" });
   }
 
   function renderStats(el, g) {
@@ -161,65 +178,98 @@
     const c = cards[idx]; c.classList.remove("pop"); void c.offsetWidth; c.classList.add("pop");
   }
 
-  function go(i, silent) {
-    const prev = idx;
-    idx = ((i % N) + N) % N;
-    layout(); paint();
-    if (!silent && prev !== idx) {
+  // anar a una posició (pot ser fora de 0..N-1, el carrusel és infinit)
+  function go(target, silent) {
+    pos = Math.round(target);
+    track.classList.remove("dragging");
+    layout();
+    const changed = setIdx(mod(pos));
+    if (changed && !silent) {
       blip(520 + idx * 25);
+      vibrate(12);
       playVoice(G[idx].id);
     }
-    if (navigator.vibrate) navigator.vibrate(8);
   }
 
-  /* ================= INPUT ================= */
-  $("#prev").onclick = () => go(idx - 1);
-  $("#next").onclick = () => go(idx + 1);
-  $("#replay").onclick = () => { playVoice(G[idx].id); pop(); };
+  /* ================= GESTOS (swipe del carrusel) ================= */
+  let drag = null;   // { x0, y0, pos0, lastX, lastT, v, moved, axis }
+  const step = () => track.clientWidth * 0.74; // px de dit per passar un personatge
+
+  stage.addEventListener("pointerdown", (e) => {
+    if (screen !== "select") return;
+    drag = { x0: e.clientX, y0: e.clientY, pos0: pos, lastX: e.clientX, lastT: performance.now(), v: 0, moved: false, id: e.pointerId };
+  });
+
+  stage.addEventListener("pointermove", (e) => {
+    if (!drag || e.pointerId !== drag.id) return;
+    const dx = e.clientX - drag.x0;
+    if (!drag.moved) {
+      if (Math.abs(dx) < 6) return;
+      drag.moved = true;
+      stage.setPointerCapture(e.pointerId);
+      track.classList.add("dragging");
+      stopVoice();
+    }
+    const now = performance.now(), dt = Math.max(now - drag.lastT, 1);
+    drag.v = 0.8 * ((e.clientX - drag.lastX) / dt) + 0.2 * drag.v; // px/ms suavitzat
+    drag.lastX = e.clientX; drag.lastT = now;
+    pos = drag.pos0 - dx / step();
+    layout();
+    // "clic" de pas cada vegada que creuem un personatge
+    const near = mod(Math.round(pos));
+    if (near !== drag.near) {
+      if (drag.near !== undefined) { blip(700 + near * 20, 0.025, "square", 0.04); vibrate(6); }
+      drag.near = near;
+    }
+  });
+
+  function endDrag(e) {
+    if (!drag || (e && e.pointerId !== drag.id)) return;
+    const d = drag; drag = null;
+    if (!d.moved) return;                       // era un toc, el gestiona el click
+    const speed = Math.abs(d.v);                 // px/ms
+    const dir = d.v < 0 ? 1 : -1;                // dit cap a l'esquerra = següent
+    let target;
+    if (speed < 0.35) {
+      // lliscament lent: va al més proper (però si s'ha mogut prou, avança un)
+      target = Math.round(pos);
+      if (target === d.pos0 && Math.abs(pos - d.pos0) > 0.25) target = d.pos0 + Math.sign(pos - d.pos0);
+    } else {
+      // lliscament ràpid: passa al següent en la direcció del dit, i si és molt ràpid, en salta més
+      const extra = Math.min(2, Math.floor((speed - 0.35) / 1.1));
+      target = (dir > 0 ? Math.ceil(pos - 0.05) : Math.floor(pos + 0.05)) + dir * extra;
+      if (target === d.pos0) target += dir;
+    }
+    go(target);
+    stage.dataset.justDragged = "1";
+    setTimeout(() => delete stage.dataset.justDragged, 50);
+  }
+  stage.addEventListener("pointerup", endDrag);
+  stage.addEventListener("pointercancel", endDrag);
+
+  // tocar una carta: la del mig torna a dir la frase, les dels costats s'hi va
+  track.addEventListener("click", (e) => {
+    if (stage.dataset.justDragged) return;
+    const c = e.target.closest(".card"); if (!c) return;
+    const i = cards.indexOf(c);
+    if (i === idx) { playVoice(G[idx].id); pop(); vibrate(10); }
+    else go(nearest(i));
+  });
+
+  $("#replay").onclick = () => { playVoice(G[idx].id); pop(); vibrate(10); };
 
   $("#random").onclick = () => {
-    let n = 14 + Math.floor(Math.random() * N), k = 0, delay = 45;
+    const n = 14 + Math.floor(Math.random() * N);
+    let k = 0, delay = 45;
+    stopVoice();
     const spin = () => {
-      idx = (idx + 1) % N; layout(); paint(); blip(400 + k * 20, 0.04);
+      pos += 1; layout(); setIdx(mod(pos)); blip(400 + k * 20, 0.04); vibrate(4);
       k++;
       if (k < n) { delay *= 1.12; setTimeout(spin, delay); }
-      else { pop(); arp([523, 659, 784]); playVoice(G[idx].id); }
+      else { pop(); arp([523, 659, 784]); vibrate([20, 40, 30]); playVoice(G[idx].id); }
     };
-    stopVoice(); spin();
+    spin();
   };
-
-  let dragX = null, dragMoved = false;
-  const stage = $("#stage");
-  stage.addEventListener("pointerdown", (e) => { dragX = e.clientX; dragMoved = false; });
-  stage.addEventListener("pointermove", (e) => {
-    if (dragX === null) return;
-    if (Math.abs(e.clientX - dragX) > 10) dragMoved = true;
-  });
-  const endDrag = (e) => {
-    if (dragX === null) return;
-    const dx = e.clientX - dragX; dragX = null;
-    if (Math.abs(dx) > 40) go(idx + (dx < 0 ? 1 : -1));
-    setTimeout(() => (dragMoved = false), 0);
-  };
-  stage.addEventListener("pointerup", endDrag);
-  stage.addEventListener("pointercancel", () => (dragX = null));
-
-  let wheelLock = 0;
-  stage.addEventListener("wheel", (e) => {
-    e.preventDefault();
-    const now = Date.now(); if (now - wheelLock < 250) return; wheelLock = now;
-    const d = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
-    if (Math.abs(d) > 4) go(idx + (d > 0 ? 1 : -1));
-  }, { passive: false });
-
-  document.addEventListener("keydown", (e) => {
-    if (screen === "intro" && (e.key === "Enter" || e.key === " ")) return start();
-    if (screen === "select") {
-      if (e.key === "ArrowRight") go(idx + 1);
-      if (e.key === "ArrowLeft") go(idx - 1);
-      if (e.key === "Enter" || e.key === " ") choose();
-    } else if (screen === "chosen" && (e.key === "Escape" || e.key === "Backspace")) back();
-  });
 
   /* ================= FLOW ================= */
   function show(id) {
@@ -230,21 +280,21 @@
 
   function start() {
     if (screen !== "intro") return;
-    initAudio();
-    if (ctx.state === "suspended") ctx.resume();
+    initAudio(); resume();
     whoosh(); arp([392, 523, 659, 784, 1046], 0.06);
+    vibrate(30);
     flash();
     layout(); paint();
     show("select");
     setTimeout(() => playVoice(G[idx].id), 450);
   }
-  $("#start").onclick = start;
-  $("#intro").addEventListener("click", (e) => { if (e.target.id !== "start") start(); });
+  $("#intro").addEventListener("click", start);
 
   function choose() {
     const g = G[idx];
     stopVoice();
     arp([523, 659, 784, 1046, 1318], 0.05, "sawtooth", 0.05);
+    vibrate([30, 30, 60]);
     flash();
     document.body.classList.remove("shake"); void document.body.offsetWidth; document.body.classList.add("shake");
     $("#ch-img").style.backgroundImage = `url(img/${g.id}.webp)`;
@@ -260,15 +310,19 @@
     show("chosen");
     renderStats($("#ch-stats"), g);
     const r = $("#ch-ready"); r.classList.remove("go"); void r.offsetWidth; r.classList.add("go");
+    history.pushState({ chosen: true }, "");
     setTimeout(() => playVoice(g.id), 300);
   }
   function back() {
+    if (screen !== "chosen") return;
     stopVoice(); blip(330, 0.08); flash();
     show("select");
   }
   $("#choose").onclick = choose;
-  $("#ch-play").onclick = () => playVoice(G[idx].id);
-  $("#ch-back").onclick = back;
+  $("#ch-play").onclick = () => { playVoice(G[idx].id); vibrate(10); };
+  $("#ch-back").onclick = () => history.back();
+  // botó/gest "enrere" del mòbil: torna al carrusel en lloc de sortir de la web
+  window.addEventListener("popstate", back);
 
   // pre-render inicial (sense so)
   layout(); paint();
