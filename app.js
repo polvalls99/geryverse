@@ -51,7 +51,7 @@
   };
   let currentId = null;
   const isPlaying = (id) => !!current && currentId === id;
-  function playVoice(id) {
+  function playVoice(id, vol = 1) {
     if (!ctx) return;
     stopVoice();
     const token = ++voiceToken;
@@ -59,12 +59,15 @@
     loadVoice(id).then((buf) => {
       if (!buf || token !== voiceToken) return;
       const src = ctx.createBufferSource();
-      src.buffer = buf; src.connect(master); src.start();
+      src.buffer = buf;
+      if (vol !== 1) { const g = ctx.createGain(); g.gain.value = vol; src.connect(g); g.connect(master); } else src.connect(master);
+      src.start();
       current = src; currentId = id; speaking(true, g); Music.duck(true);
       src.onended = () => { if (current === src) { current = null; speaking(false); Music.duck(false); } };
     });
   }
   // efectes gravats (sirena, públic...): sonen per sobre, sense tallar la veu
+  const sfxOn = new Set();
   function playSfx(id, vol = 1, delay = 0) {
     if (!ctx) return;
     loadVoice(id).then((buf) => {
@@ -72,7 +75,17 @@
       const src = ctx.createBufferSource(), g = ctx.createGain();
       g.gain.value = vol; src.buffer = buf; src.connect(g); g.connect(master);
       src.start(ctx.currentTime + delay);
+      const it = { src, g }; sfxOn.add(it); src.onended = () => sfxOn.delete(it);
     });
+  }
+  function fadeSfx(sec = 0.4) {   // apaga suaument els efectes que encara sonen
+    if (!ctx) return;
+    const t = ctx.currentTime;
+    sfxOn.forEach(({ src, g }) => {
+      g.gain.cancelScheduledValues(t); g.gain.setValueAtTime(g.gain.value, t); g.gain.linearRampToValueAtTime(0, t + sec);
+      try { src.stop(t + sec + 0.05); } catch (e) {}
+    });
+    sfxOn.clear();
   }
   function stopVoice() {
     voiceToken++;
@@ -471,7 +484,7 @@
   // API per al joc de penals (game.js)
   window.GV = {
     get ctx() { return ctx; }, get screen() { return screen; },
-    playVoice, stopVoice, loadVoice, playSfx, clean, blip, arp, whoosh, vibrate, flash, Music,
+    playVoice, stopVoice, loadVoice, playSfx, fadeSfx, clean, blip, arp, whoosh, vibrate, flash, Music,
   };
 
   // pre-render inicial (sense so)

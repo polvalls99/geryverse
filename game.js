@@ -358,7 +358,7 @@
     const fxX = L.cx, fxY = L.gT + L.gH * 0.35;
     if (isGoal) {
       showBig("GOOOL!", "goal"); GV.flash(); shake(); GV.vibrate([40, 40, 80]);
-      GV.playSfx("sfx_horn", 0.55); GV.playSfx("sfx_crowd", 0.7);
+      GV.playSfx("sfx_horn", 0.3); GV.playSfx("sfx_crowd", 0.7);
       const r = cfg.onGoal; if (r) { if (!d.special || d.act === "aside") act(r.act, 1600); burst(r.burst, fxX, fxY, 9); }
       sayLine("goal", "gol");
     } else {
@@ -413,9 +413,10 @@
     $("#g-end-title").className = "g-end-title " + cls;
     $("#g-end-score").innerHTML = `<b>${goals}</b> GOLS · <b>${saves}</b> ATURADES`;
     endEl.classList.add("on");
-    if (cls === "win") { sfx.cheer(); GV.playSfx("sfx_crowd", 0.6); } else sfx.sad();
+    GV.fadeSfx(0.5);   // que la botzina de l'últim gol no tapi la frase final
+    if (cls === "win") { GV.arp([523, 659, 784, 1046, 1318], 0.07, "square", 0.06); GV.playSfx("sfx_crowd", 0.25); } else sfx.sad();
     await wait(700);
-    if (state === "end") GV.playVoice(`${ch.id}_final_${tier}`);   // frase curta segons el resultat
+    if (state === "end") GV.playVoice(`${ch.id}_final_${tier}`, 1.2);   // frase curta segons el resultat
   }
 
   /* ================= GESTOS ================= */
