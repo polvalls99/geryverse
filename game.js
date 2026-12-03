@@ -45,75 +45,36 @@
     special() { GV.arp([880, 1175, 1568], 0.05, "square", 0.05); },
   };
 
-  /* ================= PORTER (SVG) ================= */
-  function goalieSVG(c, face) {
-    const k = c.kit;
-    const stick = c.stick === "katana"
-      ? `<line x1="150" y1="118" x2="168" y2="222" stroke="#d9dde3" stroke-width="4" stroke-linecap="round"/>
-         <line x1="146" y1="104" x2="151" y2="124" stroke="#2b0a0d" stroke-width="8" stroke-linecap="round"/>
-         <line x1="141" y1="122" x2="160" y2="118" stroke="#c9a14a" stroke-width="4" stroke-linecap="round"/>`
-      : c.stick === "guitar"
-      ? `<line x1="150" y1="112" x2="160" y2="170" stroke="#5a3a1a" stroke-width="7" stroke-linecap="round"/>
-         <ellipse cx="164" cy="196" rx="20" ry="26" fill="${k.s}" stroke="#5a3a1a" stroke-width="3"/>
-         <circle cx="164" cy="192" r="6" fill="#2a1a0a"/>`
-      : `<path d="M150 116 L163 210 Q165 224 148 224 L124 224" fill="none" stroke="${k.s}" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>`;
-    return `
-<svg viewBox="0 0 200 232" class="gk-svg" xmlns="http://www.w3.org/2000/svg">
-  <defs><clipPath id="gkface"><circle cx="100" cy="46" r="31"/></clipPath></defs>
-  ${c.wings ? `<g class="gk-wing" fill="#fffdf5" stroke="#e8d9a8" stroke-width="2">
-      <path d="M62 92 C20 60 2 84 6 118 C24 108 30 128 46 122 C40 112 52 104 62 112 Z"/>
-      <path d="M138 92 C180 60 198 84 194 118 C176 108 170 128 154 122 C160 112 148 104 138 112 Z"/></g>` : ""}
-  <g class="gk-stick">${stick}</g>
-  <rect x="50" y="148" width="44" height="78" rx="13" fill="${k.p}" stroke="${k.t}" stroke-width="3"/>
-  <rect x="106" y="148" width="44" height="78" rx="13" fill="${k.p}" stroke="${k.t}" stroke-width="3"/>
-  <line x1="56" y1="172" x2="88" y2="172" stroke="${k.t}" stroke-width="2" opacity=".6"/>
-  <line x1="112" y1="172" x2="144" y2="172" stroke="${k.t}" stroke-width="2" opacity=".6"/>
-  <rect x="56" y="132" width="88" height="30" rx="9" fill="${k.j}" stroke="rgba(0,0,0,.35)" stroke-width="2"/>
-  <path d="M58 80 Q100 66 142 80 L152 142 L48 142 Z" fill="${k.j}" stroke="rgba(0,0,0,.35)" stroke-width="2"/>
-  <rect x="50" y="118" width="100" height="7" fill="${k.t}"/>
-  <text x="100" y="112" font-size="${c.num.length > 3 ? 13 : 20}" font-family="Bungee, sans-serif" fill="${k.t}" text-anchor="middle">${c.num}</text>
-  ${c.chain ? `<path d="M80 80 Q100 104 120 80" fill="none" stroke="#f5c542" stroke-width="4"/><text x="100" y="108" font-size="18" text-anchor="middle">💲</text>` : ""}
-  <g class="gk-arm l"><line x1="64" y1="86" x2="34" y2="122" stroke="${k.j}" stroke-width="17" stroke-linecap="round"/>
-    <text class="gk-guarda" x="30" y="142" font-size="44" text-anchor="middle">${c.guarda}</text></g>
-  <g class="gk-arm r"><line x1="136" y1="86" x2="150" y2="116" stroke="${k.j}" stroke-width="17" stroke-linecap="round"/>
-    <circle cx="150" cy="118" r="9" fill="${k.t}"/></g>
-  <rect x="90" y="70" width="20" height="12" fill="#d9a77a"/>
-  <circle cx="100" cy="46" r="35" fill="#111" stroke="${k.t}" stroke-width="3"/>
-  <image href="${face}" x="69" y="15" width="62" height="62" clip-path="url(#gkface)" preserveAspectRatio="xMidYMid slice"/>
-  ${c.halo ? `<ellipse class="gk-halo" cx="100" cy="6" rx="26" ry="6" fill="none" stroke="#ffd166" stroke-width="4"/>` : ""}
-  ${c.bow ? `<text x="128" y="22" font-size="26" text-anchor="middle">🎀</text>` : ""}
-  ${c.falcon ? `<text class="gk-falcon" x="152" y="80" font-size="26" text-anchor="middle">🦅</text>` : ""}
-  <g class="gk-prop" opacity="0"><text x="100" y="98" font-size="40" text-anchor="middle" id="gk-prop">📱</text></g>
-</svg>`;
+  /* ================= PORTER (pixel art) ================= */
+  let sprite = null;
+  function buildGoalie() {
+    sprite = PX.goalie(ch.id, cfg);
+    gkIn.innerHTML = "";
+    for (const [cv, cls] of [[sprite.body, "gk-body"], [sprite.stick, "gk-stick"], [sprite.guarda, "gk-guarda"]]) {
+      const c = document.createElement("canvas"); c.width = 48; c.height = 64; c.className = "px " + cls;
+      c.getContext("2d").drawImage(cv, 0, 0); gkIn.appendChild(c);
+    }
+    const prop = document.createElement("img"); prop.className = "px gk-prop"; prop.alt = ""; gkIn.appendChild(prop);
   }
 
   /* ================= LAYOUT ================= */
   function layout() {
     const W = scene.clientWidth, H = scene.clientHeight;
-    const gW = Math.min(W * 0.84, H * 0.7), gH = gW * 0.6;
-    const cx = W / 2, gT = H * 0.28, gB = gT + gH, gL = cx - gW / 2;
-    const bx = cx, by = H * 0.8, br = Math.max(14, W * 0.042);
-    L = { W, H, gW, gH, cx, gT, gB, gL, bx, by, br };
+    const P = Math.min(W / 128, H / 250);             // mida d'un píxel d'art en px de pantalla
+    const AW = Math.ceil(W / P), AH = Math.ceil(H / P);
+    const gW = 110, gH = 66, cx = Math.round(AW / 2);
+    const gT = Math.round(AH * 0.28), gB = gT + gH, gL = cx - gW / 2;
+    const bx = cx, by = Math.round(AH * 0.8);
+    const A = { AW, AH, gW, gH, cx, gT, gB, gL, bx, by };
+    L = { P, W, H, gW: gW * P, gH: gH * P, cx: cx * P, gT: gT * P, gB: gB * P, gL: gL * P, bx: bx * P, by: by * P, br: 5 * P };
 
-    Object.assign(goalEl.style, { left: gL + "px", top: gT + "px", width: gW + "px", height: gH + "px" });
-    const gkW = gH * 1.02, gkH = gkW * 1.16;
-    Object.assign(gkEl.style, { width: gkW + "px", height: gkH + "px", left: cx - gkW / 2 + "px", top: gB - gkH + gkH * 0.03 + "px" });
-    Object.assign(ball.style, { width: br * 2 + "px", height: br * 2 + "px", fontSize: br * 1.6 + "px" });
-    $(".g-banner").style.top = gT - gH * 0.42 + "px";
-
-    // terra de la pista amb línies (perspectiva feta a mà)
-    const fY = gB - gH * 0.18, aw1 = gW * 1.05, aw2 = gW * 1.75, ay2 = gB + (H - gB) * 0.62;
-    $("#g-floor").setAttribute("viewBox", `0 0 ${W} ${H}`);
-    $("#g-floor").innerHTML = `
-      <defs><linearGradient id="fl" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0" stop-color="#1c3f73"/><stop offset="1" stop-color="#0f2547"/></linearGradient></defs>
-      <rect x="0" y="${fY}" width="${W}" height="${H - fY}" fill="url(#fl)"/>
-      <g stroke="rgba(255,255,255,.55)" stroke-width="2" fill="none">
-        <line x1="0" y1="${gB}" x2="${W}" y2="${gB}"/>
-        <polyline points="${cx - aw1},${gB} ${cx - aw2},${ay2} ${cx + aw2},${ay2} ${cx + aw1},${gB}"/>
-        <path d="M${cx - gW * 0.62} ${gB} Q${cx} ${gB + (H - gB) * 0.36} ${cx + gW * 0.62} ${gB}"/>
-      </g>
-      <ellipse cx="${bx}" cy="${by + br * 0.9}" rx="${br * 0.9}" ry="${br * 0.3}" fill="rgba(255,255,255,.7)"/>`;
+    const bg = $("#g-bg"); PX.scene(bg, A);
+    Object.assign(bg.style, { width: AW * P + "px", height: AH * P + "px" });
+    PX.goal(netEl, A);
+    Object.assign(goalEl.style, { left: (gL - 2) * P + "px", top: gT * P + "px", width: (gW + 4) * P + "px", height: (gH + 2) * P + "px" });
+    Object.assign(gkEl.style, { width: 48 * P + "px", height: 64 * P + "px", left: (cx - 24) * P + "px", top: (gB - 62) * P + "px" });
+    Object.assign(ball.style, { width: L.br * 2 + "px", height: L.br * 2 + "px" });
+    const bn = $("#g-banner"); bn.style.top = (gT - 13) * P + "px";
   }
 
   /* ================= HELPERS VISUALS ================= */
@@ -121,7 +82,7 @@
     ball.style.transform = `translate(${x - L.br}px, ${y - L.br}px) scale(${s}) ${extra}`;
   }
   function resetBall() {
-    ball.className = "g-ball"; ball.textContent = ""; ball.style.opacity = 1;
+    ball.className = "g-ball px"; ball.style.backgroundImage = `url(${PX.ball})`; ball.style.opacity = 1;
     ballPos = { x: L.bx, y: L.by, s: 1, r: 0 };
     setBall(L.bx, L.by, 1);
   }
@@ -162,15 +123,16 @@
     act._t = setTimeout(() => (gkIn.className = `gk-in idle-${cfg.idle}`), ms);
   }
   function setProp(emoji, on) {
-    const p = gkIn.querySelector(".gk-prop"), t = gkIn.querySelector("#gk-prop");
+    const p = gkIn.querySelector(".gk-prop");
     if (!p) return;
-    if (emoji) t.textContent = emoji;
-    p.setAttribute("opacity", on ? "1" : "0");
+    if (emoji) p.src = PX.emoji(emoji, 16);
+    p.classList.toggle("on", !!on);
   }
   function burst(list, x, y, n = 8, spread = 1) {
     for (let i = 0; i < n; i++) {
-      const e = document.createElement("span");
-      e.className = "g-p"; e.textContent = list[i % list.length];
+      const e = document.createElement("img");
+      e.className = "g-p px"; e.src = PX.emoji(list[i % list.length], 14); e.alt = "";
+      e.style.width = e.style.height = 14 * L.P + "px";
       const a = rnd(-Math.PI, 0), d = rnd(60, 160) * spread;
       e.style.left = x + "px"; e.style.top = y + "px";
       e.style.setProperty("--dx", Math.cos(a) * d + "px");
@@ -267,14 +229,15 @@
     } else if (d.ball === "heartOut") {
       const mx = lerp(L.bx, shot.tx, 0.5), my = lerp(L.by, shot.ty, 0.5);
       await animBall([{ x: mx, y: my, s: 0.7, dur: T * 0.5, arc: 10 }], token);
-      ball.classList.add("emoji"); ball.textContent = cfg.idle === "bounce" ? "💗" : "❤️";
+      ball.style.backgroundImage = `url(${PX.emoji(cfg.idle === "bounce" ? "💗" : "❤️", 12)})`;
       const side = shot.tx < L.cx ? -1 : 1;
       await animBall([{ x: L.cx + side * (L.gW * 0.75), y: L.gT - L.gH * 0.3, s: 0.5, dur: 0.7, arc: 40, spin: 0, fade: true }], token);
       await finish(d, shot, token);
     } else if (d.ball === "falcon") {
       const mx = lerp(L.bx, shot.tx, 0.78), my = lerp(L.by, shot.ty, 0.78);
       await animBall([{ x: mx, y: my, s: lerp(1, sEnd, 0.78), dur: T * 0.75, arc: 16 }], token);
-      const f = document.createElement("span"); f.className = "g-falcon"; f.textContent = "🦅";
+      const f = document.createElement("img"); f.className = "g-falcon px"; f.src = PX.emoji("🦅", 16); f.alt = "";
+      f.style.width = f.style.height = 16 * L.P + "px";
       f.style.left = L.W + 40 + "px"; f.style.top = my - 30 + "px"; fx.appendChild(f);
       ball.classList.add("stuck");
       requestAnimationFrame(() => { f.style.transform = `translate(${mx - L.W - 40}px, 0)`; });
@@ -288,7 +251,8 @@
       await animBall([{ x: shot.tx, y: shot.ty, s: sEnd, dur: T, arc: 18 }], token);
       ball.style.opacity = 0;
       for (const side of [-1, 1]) {
-        const h = document.createElement("span"); h.className = "g-half " + (side < 0 ? "l" : "r");
+        const h = document.createElement("span"); h.className = "g-half px " + (side < 0 ? "l" : "r");
+        h.style.backgroundImage = `url(${PX.ball})`;
         h.style.left = shot.tx - L.br * sEnd + "px"; h.style.top = shot.ty - L.br * sEnd + "px";
         h.style.width = h.style.height = L.br * 2 * sEnd + "px";
         h.style.setProperty("--dx", side * 90 + "px");
@@ -369,7 +333,7 @@
       goals === 3 ? ["HAS GUANYAT 🏆", "win"] :
       goals === 2 ? ["GUANYA EL PORTER 🧤", "lose"] :
       ["MURALLA ABSOLUTA 🧱", "lose"];
-    $("#g-end-face").src = `img/face/${ch.id}.webp`;
+    $("#g-end-face").src = sprite.head;
     $("#g-end-title").textContent = title;
     $("#g-end-title").className = "g-end-title " + cls;
     $("#g-end-score").innerHTML = `<b>${goals}</b> GOLS · <b>${saves}</b> ATURADES`;
@@ -428,9 +392,9 @@
   function start(character) {
     ch = character; cfg = GK[ch.id];
     document.documentElement.style.setProperty("--accent", ch.color);
-    $("#g-face").src = `img/face/${ch.id}.webp`;
     $("#g-name").textContent = ch.name;
-    gkIn.innerHTML = goalieSVG(cfg, `img/face/${ch.id}.webp`);
+    buildGoalie();
+    $("#g-face").src = sprite.head;
     endEl.classList.remove("on");
     shotN = 0; goals = 0; results = []; used = {}; runId++;
     fx.innerHTML = ""; label.classList.remove("on"); bubble.classList.remove("on");

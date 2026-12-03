@@ -212,39 +212,29 @@ button,.card,.stage{touch-action:manipulation}
 #game{padding:0;touch-action:none;overflow:hidden}
 .g-scene{position:absolute;inset:0;touch-action:none;overflow:hidden}
 .g-scene.shake{animation:shake .35s}
-.g-arena{position:absolute;inset:0;
-  background:
-    radial-gradient(40% 18% at 20% 0%, rgba(255,255,255,.18), transparent 70%),
-    radial-gradient(40% 18% at 80% 0%, rgba(255,255,255,.18), transparent 70%),
-    radial-gradient(circle at 50% 50%, rgba(255,255,255,.08) 0 1.5px, transparent 2px) 0 0/14px 12px,
-    linear-gradient(180deg,#120d1e 0%,#1d1530 30%,#0b0a12 60%)}
-.g-banner{position:absolute;left:50%;translate:-50% 0;white-space:nowrap;font-family:"Bungee";font-size:clamp(14px,5vw,22px);
-  letter-spacing:.12em;color:var(--accent);text-shadow:0 0 16px color-mix(in srgb,var(--accent) 70%, transparent);
-  padding:4px 14px;border-top:2px solid var(--accent);border-bottom:2px solid var(--accent);background:rgba(0,0,0,.4)}
-.g-floor{position:absolute;inset:0;width:100%;height:100%}
-.g-goal{position:absolute;z-index:2;border:7px solid #e8402a;border-bottom:0;border-radius:5px 5px 0 0;
-  box-shadow:0 0 0 2px rgba(0,0,0,.4),0 10px 30px rgba(0,0,0,.6);background:rgba(0,0,0,.35)}
-.g-goal::before{content:"";position:absolute;left:9%;right:9%;top:10%;bottom:0;border:3px solid rgba(232,64,42,.55);border-bottom:0}
-.g-net{position:absolute;inset:0;transform-origin:50% 60%;
-  background:
-    repeating-linear-gradient(45deg, rgba(255,255,255,.28) 0 1px, transparent 1px 11px),
-    repeating-linear-gradient(-45deg, rgba(255,255,255,.28) 0 1px, transparent 1px 11px)}
-.g-net.hit{animation:net .5s ease-out}
-@keyframes net{30%{transform:scale(1.05,1.04) translateY(-2px)}60%{transform:scale(.98)}}
-
+.px{image-rendering:pixelated;image-rendering:crisp-edges}
+.g-bg{position:absolute;left:0;top:0}
+.g-banner{position:absolute;z-index:1;left:50%;translate:-50% 0;white-space:nowrap;font-family:"Press Start 2P",monospace;
+  font-size:clamp(9px,2.8vw,12px);color:var(--accent);padding:5px 8px;background:#0b0816;
+  border:3px solid var(--accent);box-shadow:4px 4px 0 #000}
+.g-goal{position:absolute;z-index:2}
+.g-goal canvas{width:100%;height:100%;display:block}
+.g-net{transform-origin:50% 60%}
+.g-net.hit,#g-net.hit{animation:net .5s steps(3)}
+@keyframes net{30%{transform:scale(1.04,1.03) translateY(-2px)}60%{transform:scale(.99)}}
 .gk{position:absolute;z-index:3;transform-origin:50% 100%;will-change:transform}
 .gk-in{width:100%;height:100%;transform-origin:50% 100%}
-.gk-svg{width:100%;height:100%;overflow:visible;display:block}
-.gk-svg *{transform-box:fill-box}
-.gk-guarda,.gk-stick,.gk-halo,.gk-wing,.gk-falcon{transform-origin:center}
+.gk-in canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.gk-stick{transform-origin:79% 54%}
+.gk-guarda{transform-origin:19% 55%}
+.gk-prop{position:absolute;left:33%;top:30%;width:34%;opacity:0;transition:opacity .15s}
+.gk-prop.on{opacity:1}
 
 /* idle */
 .idle-angry{animation:i-angry .9s ease-in-out infinite}
 @keyframes i-angry{50%{transform:translateY(-3%) scale(1.02,.98)}}
 .idle-float{animation:i-float 2.2s ease-in-out infinite}
 @keyframes i-float{50%{transform:translateY(-6%)}}
-.idle-float .gk-halo{animation:i-halo 2.2s ease-in-out infinite}
-@keyframes i-halo{50%{opacity:.5}}
 .idle-calm{animation:i-calm 3s ease-in-out infinite}
 @keyframes i-calm{50%{transform:scale(1.015,.985)}}
 .idle-pose{animation:i-pose 2s ease-in-out infinite}
@@ -259,8 +249,8 @@ button,.card,.stage{touch-action:manipulation}
 @keyframes i-bounce{50%{transform:translateY(-7%)}}
 .idle-gesture{animation:i-gest 1.6s ease-in-out infinite}
 @keyframes i-gest{50%{transform:rotate(3deg)}}
-.idle-gesture .gk-arm.l{animation:i-arm 1.6s ease-in-out infinite}
-@keyframes i-arm{50%{transform:translateY(-10px)}}
+.idle-gesture .gk-guarda{animation:i-arm 1.6s ease-in-out infinite}
+@keyframes i-arm{50%{transform:translateY(-8%) rotate(-12deg)}}
 .idle-drunk{animation:i-drunk 2.6s ease-in-out infinite}
 @keyframes i-drunk{25%{transform:rotate(-9deg) translateX(-6%)}75%{transform:rotate(8deg) translateX(7%)}}
 
@@ -268,12 +258,12 @@ button,.card,.stage{touch-action:manipulation}
 .act-scream{animation:a-scream .12s linear 10}
 @keyframes a-scream{50%{transform:scale(1.08) translateX(-3%)}}
 .act-throwstick .gk-stick{animation:a-throw 1.4s ease-in forwards}
-@keyframes a-throw{40%{transform:translate(40px,-140px) rotate(400deg)}100%{transform:translate(120px,40px) rotate(720deg);opacity:0}}
+@keyframes a-throw{40%{transform:translate(30%,-80%) rotate(400deg)}100%{transform:translate(90%,20%) rotate(720deg);opacity:0}}
 .act-throwstick{animation:a-rage .1s linear 8}
 .act-applaud,.act-peace,.act-cava,.act-dab,.act-guitar{animation:a-jump .45s ease-out 3}
 @keyframes a-jump{50%{transform:translateY(-12%)}}
-.act-applaud .gk-arm{animation:a-clap .2s ease-in-out 7}
-@keyframes a-clap{50%{transform:translateX(12px)}}
+.act-applaud .gk-guarda{animation:a-clap .2s ease-in-out 7}
+@keyframes a-clap{50%{transform:translateX(25%)}}
 .act-sorry,.act-bow{animation:a-bow 1.4s ease-in-out}
 @keyframes a-bow{30%,70%{transform:rotate(14deg) translateY(4%)}}
 .act-slash{animation:a-slash .5s ease-out}
@@ -303,7 +293,7 @@ button,.card,.stage{touch-action:manipulation}
 .act-beam{animation:a-beam 1.4s ease-in-out}
 @keyframes a-beam{30%,70%{filter:drop-shadow(0 0 18px #ff8fc7) drop-shadow(0 0 36px #ff3ec9);transform:scale(1.08)}}
 .act-eat .gk-guarda{animation:a-eat 1.6s steps(4) forwards}
-@keyframes a-eat{0%{transform:translate(30px,-40px) scale(1)}100%{transform:translate(30px,-40px) scale(.1);opacity:0}}
+@keyframes a-eat{0%{transform:translate(30%,-28%) scale(1)}100%{transform:translate(30%,-28%) scale(.1);opacity:0}}
 .act-eat{animation:a-mano .4s ease-in-out 4}
 .act-drink{animation:a-drink 1.8s ease-in-out forwards}
 @keyframes a-drink{30%,80%{transform:rotate(-14deg)}}
@@ -316,64 +306,63 @@ button,.card,.stage{touch-action:manipulation}
 .gk-prop{transition:opacity .2s}
 
 /* bola */
-.g-ball{position:absolute;left:0;top:0;z-index:5;border-radius:50%;will-change:transform;display:grid;place-items:center;line-height:1;
-  background:radial-gradient(circle at 35% 30%,#ffe2a8,#ff8a1f 50%,#b23d00);
-  box-shadow:0 4px 10px rgba(0,0,0,.6), inset -3px -4px 6px rgba(0,0,0,.25)}
-.g-ball.emoji{background:none;box-shadow:none}
+.g-ball{position:absolute;left:0;top:0;z-index:5;will-change:transform;background:center/100% 100% no-repeat;
+  filter:drop-shadow(0 3px 0 rgba(0,0,0,.45))}
 .g-ball.stuck{animation:stuck .08s linear infinite}
 @keyframes stuck{50%{margin-left:3px}}
 
 /* efectes */
 .g-fx{position:absolute;inset:0;z-index:6;pointer-events:none}
-.g-p{position:absolute;font-size:26px;translate:-50% -50%;animation:pfly 1.3s ease-out forwards;opacity:0}
+.g-p{position:absolute;translate:-50% -50%;animation:pfly 1.3s ease-out forwards;opacity:0}
 @keyframes pfly{0%{opacity:1;transform:none}100%{opacity:0;transform:translate(var(--dx),var(--dy)) rotate(var(--r))}}
-.g-falcon{position:absolute;z-index:7;font-size:56px;transition:transform .4s ease-out;transform:scaleX(1)}
-.g-half{position:absolute;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffe2a8,#ff8a1f 50%,#b23d00);
+.g-falcon{position:absolute;z-index:7;transition:transform .4s ease-out;transform:scaleX(1)}
+.g-half{position:absolute;background:center/100% 100% no-repeat;
   animation:half 1s ease-in forwards}
 .g-half.l{clip-path:inset(0 50% 0 0)}.g-half.r{clip-path:inset(0 0 0 50%)}
 @keyframes half{100%{transform:translate(var(--dx),110px) rotate(calc(var(--dx) * 2deg / 1px));opacity:0}}
-.g-slash{position:absolute;width:180px;height:4px;background:#fff;box-shadow:0 0 12px #fff,0 0 24px #e0303e;
+.g-slash{position:absolute;width:180px;height:6px;background:#fff;box-shadow:0 6px 0 #e0303e;
   translate:-50% -50%;rotate:-28deg;animation:slash .5s ease-out forwards}
 @keyframes slash{0%{transform:scaleX(0)}40%{transform:scaleX(1)}100%{transform:scaleX(1);opacity:0}}
 
-.g-bubble{position:absolute;z-index:8;translate:-50% -100%;max-width:min(86vw,360px);width:max-content;text-align:center;
-  background:#fff;color:#111;font-weight:700;font-size:15px;line-height:1.3;padding:9px 14px;border-radius:16px;
-  box-shadow:0 6px 20px rgba(0,0,0,.5);opacity:0;pointer-events:none}
-.g-bubble::after{content:"";position:absolute;left:50%;bottom:-8px;translate:-50% 0;border:8px solid transparent;border-top-color:#fff;border-bottom:0}
+.g-bubble{position:absolute;z-index:8;translate:-50% -100%;max-width:min(88vw,360px);width:max-content;text-align:center;
+  background:#fff;color:#111;font-family:"Press Start 2P",monospace;font-size:10px;line-height:1.6;padding:9px 11px;
+  border:3px solid #111;box-shadow:4px 4px 0 rgba(0,0,0,.55);opacity:0;pointer-events:none}
+.g-bubble::after{content:"";position:absolute;left:50%;bottom:-12px;width:9px;height:9px;translate:-50% 0;background:#fff;
+  box-shadow:3px 0 0 #111,-3px 0 0 #111,0 3px 0 #111}
 .g-bubble.on{animation:bub 3s ease-out forwards}
-@keyframes bub{0%{opacity:0;transform:scale(.6) translateY(10px)}10%{opacity:1;transform:none}85%{opacity:1}100%{opacity:0}}
+@keyframes bub{0%{opacity:0;transform:translateY(8px)}8%{opacity:1;transform:none}85%{opacity:1}100%{opacity:0}}
 .g-label{position:absolute;z-index:8;left:50%;top:56%;translate:-50% 0;width:max-content;max-width:92vw;text-align:center;
-  font-family:"Bungee";font-size:13px;letter-spacing:.04em;padding:8px 14px;background:var(--accent);color:#000;
-  transform:skew(-8deg);box-shadow:0 0 30px color-mix(in srgb,var(--accent) 60%, transparent);opacity:0;pointer-events:none}
+  font-family:"Press Start 2P",monospace;font-size:9px;line-height:1.6;padding:8px 10px;background:var(--accent);color:#000;
+  border:3px solid #000;box-shadow:4px 4px 0 #000;opacity:0;pointer-events:none}
 .g-label.on{animation:lab 2.6s ease-out forwards}
-@keyframes lab{0%{opacity:0;transform:skew(-8deg) translateX(-60px)}10%{opacity:1;transform:skew(-8deg)}85%{opacity:1}100%{opacity:0;transform:skew(-8deg) translateX(60px)}}
-.g-big{position:absolute;z-index:9;left:50%;top:44%;translate:-50% -50%;font-family:"Bungee";font-size:clamp(46px,16vw,90px);
+@keyframes lab{0%{opacity:0;transform:translateX(-40px)}10%{opacity:1;transform:none}85%{opacity:1}100%{opacity:0;transform:translateX(40px)}}
+.g-big{position:absolute;z-index:9;left:50%;top:44%;translate:-50% -50%;font-family:"Press Start 2P",monospace;font-size:clamp(28px,10vw,52px);
   white-space:nowrap;opacity:0;pointer-events:none}
-.g-big.goal{color:#fff;text-shadow:5px 5px 0 var(--accent),0 0 40px var(--accent)}
-.g-big.save{color:#fff;text-shadow:5px 5px 0 #ff4d4d,0 0 40px #ff4d4d}
-.g-big.miss{color:#ddd;text-shadow:4px 4px 0 #555}
+.g-big.goal{color:#ffe14d;text-shadow:4px 4px 0 #000,-2px -2px 0 #000,2px -2px 0 #000,-2px 2px 0 #000}
+.g-big.save{color:#ff4d4d;text-shadow:4px 4px 0 #000,-2px -2px 0 #000,2px -2px 0 #000,-2px 2px 0 #000}
+.g-big.miss{color:#ddd;text-shadow:4px 4px 0 #000,-2px -2px 0 #000,2px -2px 0 #000,-2px 2px 0 #000}
 .g-big.on{animation:bigin 1.6s cubic-bezier(.2,1.4,.4,1) forwards}
-@keyframes bigin{0%{opacity:0;transform:scale(2.4) rotate(-10deg)}15%{opacity:1;transform:scale(1) rotate(-6deg)}80%{opacity:1;transform:scale(1.05) rotate(-6deg)}100%{opacity:0;transform:scale(.9) rotate(-6deg)}}
-.g-hint{position:absolute;z-index:8;left:50%;bottom:24%;translate:-50% 0;font-family:"Bungee";font-size:13px;letter-spacing:.08em;
-  padding:7px 14px;border-radius:999px;background:rgba(0,0,0,.6);opacity:0;pointer-events:none;white-space:nowrap}
+@keyframes bigin{0%{opacity:0;transform:scale(2.2)}12%{opacity:1;transform:scale(1)}20%{transform:scale(1.1)}28%{transform:scale(1)}80%{opacity:1}100%{opacity:0}}
+.g-hint{position:absolute;z-index:8;left:50%;bottom:26%;translate:-50% 0;font-family:"Press Start 2P",monospace;font-size:9px;
+  padding:8px 10px;background:#000;border:2px solid #fff;opacity:0;pointer-events:none;white-space:nowrap}
 .g-hint.on{opacity:1;animation:ghint 1.4s ease-in-out infinite}
-@keyframes ghint{50%{transform:translateY(-10px)}}
+@keyframes ghint{50%{transform:translateY(-8px)}}
 
 /* HUD */
 .g-hud{position:absolute;z-index:10;left:0;right:0;top:0;display:flex;align-items:center;gap:10px;
   padding:max(12px,env(safe-area-inset-top)) 14px 8px;background:linear-gradient(rgba(0,0,0,.7),transparent)}
 .g-x{width:40px;height:40px;border-radius:50%;background:rgba(0,0,0,.5);border:2px solid rgba(255,255,255,.25);font-size:16px;flex:0 0 auto}
 .g-who{display:flex;align-items:center;gap:8px;flex:1;min-width:0}
-.g-who img{width:38px;height:38px;border-radius:50%;object-fit:cover;border:2px solid var(--accent);flex:0 0 auto}
-.g-who b{display:block;font-family:"Bungee";font-weight:400;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.g-who img{width:44px;height:36px;object-fit:contain;image-rendering:pixelated;background:#0b0816;border:3px solid var(--accent);flex:0 0 auto}
+.g-who b{display:block;font-family:"Press Start 2P",monospace;font-weight:400;font-size:9px;line-height:1.5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .g-who span,.g-score span{font-size:10px;letter-spacing:.2em;color:var(--dim)}
 .g-who div{min-width:0}
 .g-score{text-align:center}
-.g-score b{display:block;font-family:"Bungee";font-weight:400;font-size:24px;line-height:1;color:var(--accent)}
+.g-score b{display:block;font-family:"Press Start 2P",monospace;font-weight:400;font-size:20px;line-height:1.1;color:var(--accent);text-shadow:3px 3px 0 #000}
 .g-dots{position:absolute;z-index:10;left:50%;translate:-50% 0;top:calc(max(12px,env(safe-area-inset-top)) + 56px);display:flex;gap:8px}
-.g-dots i{width:14px;height:14px;border-radius:50%;border:2px solid rgba(255,255,255,.35);transition:all .3s}
-.g-dots i.goal{background:#3fdc6a;border-color:#3fdc6a;box-shadow:0 0 10px #3fdc6a}
-.g-dots i.save{background:#ff4d4d;border-color:#ff4d4d}
+.g-dots i{width:14px;height:14px;border:3px solid rgba(255,255,255,.4);background:#000;transition:background .2s}
+.g-dots i.goal{background:#3fdc6a;border-color:#fff}
+.g-dots i.save{background:#ff4d4d;border-color:#fff}
 .g-dots i.cur{border-color:var(--accent);animation:blink 1s steps(2) infinite}
 
 /* final */
@@ -382,13 +371,13 @@ button,.card,.stage{touch-action:manipulation}
 .g-end.on{opacity:1;pointer-events:auto}
 .g-end-card{width:100%;max-width:400px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:10px}
 .g-end.on .g-end-card{animation:up .5s cubic-bezier(.2,.9,.3,1) both}
-.g-end-tag{font-family:"Bungee";font-size:12px;letter-spacing:.2em;color:var(--dim)}
-.g-end-face{width:120px;height:120px;border-radius:50%;object-fit:cover;border:4px solid var(--accent);box-shadow:0 0 40px var(--accent)}
-.g-end-title{font-family:"Bungee";font-size:clamp(24px,8vw,36px);line-height:1.05}
-.g-end-title.win{color:#3fdc6a;text-shadow:0 0 20px rgba(63,220,106,.6)}
-.g-end-title.lose{color:#ff4d4d;text-shadow:0 0 20px rgba(255,77,77,.6)}
+.g-end-tag{font-family:"Press Start 2P",monospace;font-size:9px;color:var(--dim)}
+.g-end-face{width:160px;height:130px;object-fit:contain;image-rendering:pixelated;background:#0b0816;border:4px solid var(--accent);box-shadow:6px 6px 0 #000}
+.g-end-title{font-family:"Press Start 2P",monospace;font-size:clamp(14px,5vw,20px);line-height:1.5}
+.g-end-title.win{color:#3fdc6a;text-shadow:3px 3px 0 #000}
+.g-end-title.lose{color:#ff4d4d;text-shadow:3px 3px 0 #000}
 .g-end-score{font-size:16px;font-weight:700;letter-spacing:.1em}
-.g-end-score b{font-family:"Bungee";font-size:22px;color:var(--accent)}
+.g-end-score b{font-family:"Press Start 2P",monospace;font-size:18px;color:var(--accent)}
 .g-end-quote{font-size:15px;line-height:1.45;font-style:italic;border-left:3px solid var(--accent);padding:6px 12px;text-align:left;
   background:linear-gradient(90deg,color-mix(in srgb,var(--accent) 12%, transparent),transparent)}
 .g-end-actions{display:flex;gap:10px;margin-top:6px}

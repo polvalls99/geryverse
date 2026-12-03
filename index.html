@@ -10,8 +10,8 @@
 <title>GERYVERSE — Tria el teu Gery</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Bungee+Shade&family=Chakra+Petch:wght@500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Bungee+Shade&family=Chakra+Petch:wght@500;700&family=Press+Start+2P&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=6">
 </head>
 <body>
 <div id="bg"><div id="bg-img"></div></div>
@@ -91,9 +91,9 @@
 <!-- GAME: tanda de penals -->
 <section id="game" class="screen">
   <div class="g-scene" id="g-scene">
-    <div class="g-arena"><div class="g-banner">GERYVERSE ARENA</div></div>
-    <svg class="g-floor" id="g-floor"></svg>
-    <div class="g-goal" id="g-goal"><div class="g-net" id="g-net"></div></div>
+    <canvas class="g-bg px" id="g-bg"></canvas>
+    <div class="g-banner" id="g-banner">GERYVERSE ARENA</div>
+    <div class="g-goal" id="g-goal"><canvas class="px" id="g-net"></canvas></div>
     <div class="gk" id="gk"><div class="gk-in" id="gk-in"></div></div>
     <div class="g-fx" id="g-fx"></div>
     <div class="g-ball" id="g-ball"></div>
@@ -125,9 +125,10 @@
 
 <div id="flash"></div>
 <div id="rotate"><div>📱</div>Gira el mòbil</div>
-<script src="data.js"></script>
-<script src="app.js"></script>
-<script src="game-data.js"></script>
-<script src="game.js"></script>
+<script src="data.js?v=6" charset="utf-8"></script>
+<script src="app.js?v=6" charset="utf-8"></script>
+<script src="pixel.js?v=6" charset="utf-8"></script>
+<script src="game-data.js?v=6" charset="utf-8"></script>
+<script src="game.js?v=6" charset="utf-8"></script>
 </body>
 </html>
