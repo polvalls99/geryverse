@@ -445,6 +445,8 @@
   $("#ch-play").onclick = () => { playVoice(G[idx].id); vibrate(10); };
   $("#ch-back").onclick = () => history.back();
   $("#ch-game").onclick = () => {
+    // si el joc no s'ha carregat (p.ex. el mòbil tenia fitxers antics guardats), recarreguem
+    if (!window.Game || !window.PX || !window.GK) { location.replace(location.pathname + "?r=" + Date.now()); return; }
     stopVoice(); whoosh(); flash(); vibrate(25);
     history.pushState({ game: true }, "");
     show("game");
