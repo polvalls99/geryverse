@@ -33,8 +33,9 @@
   document.addEventListener("touchend", resume, { passive: true });
   document.addEventListener("click", resume);
 
-  // les frases poden portar etiquetes de veu tipus [whispers]: no es mostren
-  const clean = (t) => String(t).replace(/\[[^\]]*\]\s*/g, "").trim();
+  // les frases poden portar etiquetes de veu tipus [whispers] (no es mostren)
+  // i {text|pronúncia}: a la pantalla surt "text", la veu diu "pronúncia"
+  const clean = (t) => String(t).replace(/\[[^\]]*\]\s*/g, "").replace(/\{([^|}]*)\|[^}]*\}/g, "$1").trim();
   function loadVoice(id) {
     if (buffers[id] !== undefined) return buffers[id];
     buffers[id] = fetch(`audio/${id}.mp3`)
@@ -46,11 +47,10 @@
 
   let voiceToken = 0;
   const speaking = (on, g) => {
-    const sub = $("#sub");
-    if (on && g && screen === "select") { sub.textContent = clean(g.line); sub.classList.add("on"); }
-    else sub.classList.remove("on");
     $("#ch-quote").classList.toggle("speaking", !!on && screen === "chosen");
   };
+  let currentId = null;
+  const isPlaying = (id) => !!current && currentId === id;
   function playVoice(id) {
     if (!ctx) return;
     stopVoice();
@@ -60,7 +60,7 @@
       if (!buf || token !== voiceToken) return;
       const src = ctx.createBufferSource();
       src.buffer = buf; src.connect(master); src.start();
-      current = src; speaking(true, g); Music.duck(true);
+      current = src; currentId = id; speaking(true, g); Music.duck(true);
       src.onended = () => { if (current === src) { current = null; speaking(false); Music.duck(false); } };
     });
   }
@@ -350,7 +350,7 @@
     if (stage.dataset.justDragged || spinning) return;
     const c = e.target.closest(".card"); if (!c) return;
     const i = cards.indexOf(c);
-    if (i === idx) { playVoice(G[idx].id); pop(); vibrate(10); }
+    if (i === idx) { if (!isPlaying(G[idx].id)) playVoice(G[idx].id); pop(); vibrate(10); }
     else go(nearest(i));
   });
 
@@ -411,7 +411,8 @@
 
   function choose() {
     const g = G[idx];
-    stopVoice();
+    const keep = isPlaying(g.id);   // si encara parla, que acabi la frase
+    if (!keep) stopVoice();
     arp([523, 659, 784, 1046, 1318], 0.05, "sawtooth", 0.05);
     vibrate([30, 30, 60]);
     flash();
@@ -430,7 +431,7 @@
     renderStats($("#ch-stats"), g);
     const r = $("#ch-ready"); r.classList.remove("go"); void r.offsetWidth; r.classList.add("go");
     history.pushState({ chosen: true }, "");
-    setTimeout(() => playVoice(g.id), 300);
+    if (keep) speaking(true, g);
   }
   function back() {
     if (screen === "game") {           // del joc tornem a la fitxa

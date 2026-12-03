@@ -31,8 +31,8 @@ window.GK = {
     onGoal: { act: "throwstick", burst: ["💢", "🤬", "💢"] },
     onSave: { act: "flex", burst: ["💪", "🔥"] },
     lines: {
-      save: ["[shouting] Aquesta és casa meva, calvo!", "Per això soc el millor, NPC!", "[laughs] Ni amb dos intents, tio!"],
-      goal: ["[shouting] CALVOOO! On és la defensa?!", "[frustrated] Però què fas, tio?! NPC!", "[angry] La culpa és vostra, eh!"],
+      save: ["[shouting] Aquesta és casa meva, {calvo|calvu}!", "Per això soc el millor, NPC!", "[laughs] Ni amb dos intents, tio!"],
+      goal: ["[shouting] {CALVOOO|CALVUUU}! On és la defensa?!", "[frustrated] Però què fas, tio?! NPC!", "[angry] La culpa és vostra, eh!"],
     },
   },
 

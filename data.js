@@ -12,7 +12,7 @@ window.GERYS = [
     bio: "El Gerard de cada partit. Viu a la porteria i allà dins tot és culpa dels altres: si li marquen, és del defensa; si no li marquen, és mèrit seu. Ha cridat més «calvo» que aturades ha fet, i això que en fa moltes.",
     stats: [["MALA LLET", 10], ["PACIÈNCIA", 1], ["«CALVOS» / PARTIT", 10, "∞"], ["AUTOCRÍTICA", 0]],
     move: "CALVOOO! — Crit sònic que paralitza tota la defensa",
-    line: "[shouting] CALVOOO! Però què fas, tio?! Ets un puto NPC! Defenses o passeges per la pista? [frustrated] Després em marquen i encara em preguntareu què ha passat!",
+    line: "[shouting] {CALVOOO|CALVUUU}! Però què fas, tio?! Ets un puto NPC! Defenses o passeges per la pista? [frustrated] Després em marquen i encara em preguntareu què ha passat!",
   },
   {
     id: "angel", name: "GERARD GOODGUY", title: "L'Ànima de l'Equip", cls: "Suport · Llegendari",
@@ -76,7 +76,7 @@ window.GERYS = [
     bio: "Va arribar al partit en un 4x4 blanc travessant les dunes, amb el seu falcó a l'espatlla. No s'altera mai: si li marquen, diu «inshallah» i continua. Considera la porteria el seu palau i els defenses, els seus súbdits.",
     stats: [["AUTORITAT", 10], ["PETROLI", 10], ["CALMA", 10], ["INSHALLAHS", 10, "∞"]],
     move: "Tempesta de Sorra — Ningú veu la bola, ni ell",
-    line: "[calm] Salam aleikum, germans. Yallah, tranquils: la porteria del Sultà està protegida. [confident] Avui no passa ni una bola... inshallah!",
+    line: "[calm] Salam aleikum, {germans|jermans}. Yallah, tranquils: la porteria del Sultà està protegida. [confident] Avui no passa ni una bola... inshallah!",
   },
   {
     id: "anime", name: "GERARD-CHAN", title: "La Noia Otaku", cls: "Màgica · Kawaii",
