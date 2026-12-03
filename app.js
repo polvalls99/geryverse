@@ -270,6 +270,16 @@
   const wrapF = (d) => { d = mod(d); return d >= N / 2 ? d - N : d; }; // distància circular
   const nearest = (i) => pos + wrapF(i - pos);                      // destí més curt cap a l'índex i
 
+  // mida de la carta segons l'espai que té de veritat (així no tapa mai el títol ni els botons)
+  function fitCards() {
+    const st = $("#stage"); if (!st) return;
+    const w = st.clientWidth, h = st.clientHeight; if (!w || !h) return;
+    const cw = Math.max(120, Math.min(w * 0.66, h * 0.92 * 0.75, 420));   // 3:4, amb marge per la perspectiva
+    root.style.setProperty("--cardW", Math.round(cw) + "px");
+  }
+  if (window.ResizeObserver) new ResizeObserver(fitCards).observe($("#stage"));
+  window.addEventListener("resize", fitCards);
+
   function layout() {
     cards.forEach((c, i) => {
       const d = wrapF(i - pos), a = Math.abs(d), s = Math.sign(d), k = Math.min(a, 1);
@@ -318,6 +328,7 @@
     $("#sp-name").textContent = g.name;
     $("#sp-epithet").textContent = g.title;
     $("#sp-bio").textContent = g.bio;
+    renderStats($("#sp-stats"), g);
     const [mv, ...desc] = g.move.split(" — ");
     $("#sp-move").innerHTML = `${mv}<small>${desc.join(" — ")}</small>`;
     $("#sp-quote").textContent = `“${clean(g.line)}”`;
@@ -549,9 +560,8 @@
     window.Game.start(G[idx]);
   }
   $("#choose").onclick = play;
-  $("#sp-play").onclick = play;
   $("#replay").onclick = () => { playVoice(G[idx].id); pop(); vibrate(10); };
-  $("#sel-more").onclick = () => { $("#select").scrollTo({ top: $("#sel-profile").offsetTop - 8, behavior: "smooth" }); vibrate(8); };
+  $("#sel-more").onclick = () => { $("#sel-scroll").scrollTo({ top: $(".sel-main").offsetHeight - 4, behavior: "smooth" }); vibrate(8); };
   $("#ch-play").onclick = () => { playVoice(G[idx].id); vibrate(10); };
   $("#ch-back").onclick = () => history.back();
   $("#ch-game").onclick = play;

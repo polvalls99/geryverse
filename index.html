@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bungee&family=Bungee+Shade&family=Chakra+Petch:wght@500;700&family=Press+Start+2P&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=23">
+<link rel="stylesheet" href="style.css?v=26">
 </head>
 <body>
 <div id="bg"><div id="bg-img"></div></div>
@@ -49,13 +49,15 @@
 
 <!-- SELECT -->
 <section id="select" class="screen">
- <div class="sel-main">
   <header class="sel-head">
     <div class="p1">P1</div>
     <h2>TRIA EL TEU GERY</h2>
     <div id="counter" class="counter">01/12</div>
   </header>
 
+  <!-- zona que fa scroll: carta + estadístiques, i lliscant avall, el perfil -->
+  <div class="sel-scroll" id="sel-scroll">
+   <div class="sel-main">
   <div id="stage" class="stage">
     <div id="track" class="track"></div>
     <button class="music" id="music" aria-label="Música">♪</button>
@@ -68,32 +70,34 @@
     <div id="name" class="name"></div>
     <div id="stats" class="stats"></div>
   </div>
-
-  <div class="actions">
-    <button id="random" class="btn ghost">🎲 ATZAR</button>
-    <button id="choose" class="btn main">🏒 JUGA!</button>
-    <button id="replay" class="btn ghost">🔊 VEU</button>
-  </div>
-
-  <div id="roster" class="roster"></div>
   <button class="sel-more" id="sel-more" aria-label="Veure el perfil">▼ PERFIL ▼</button>
- </div>
-
- <!-- PERFIL: lliscant cap avall -->
- <div class="sel-profile" id="sel-profile">
+   </div>
+   <div class="sel-profile" id="sel-profile">
   <div class="ch-sheet">
    <div class="ch-row"><div class="ch-chip" id="sp-num"></div><div class="ch-chip" id="sp-cls"></div></div>
    <div class="sp-name" id="sp-name"></div>
    <div class="ch-epithet" id="sp-epithet"></div>
    <h3>📜 BACKGROUND</h3>
    <p class="ch-bio" id="sp-bio"></p>
+   <h3>📊 ESTADÍSTIQUES</h3>
+   <div class="stats big" id="sp-stats"></div>
    <h3>⚡ MOVIMENT ESPECIAL</h3>
    <div class="ch-move" id="sp-move"></div>
    <h3>🎙️ FRASE</h3>
    <blockquote class="ch-quote" id="sp-quote"></blockquote>
   </div>
-  <button class="btn main sp-play" id="sp-play">🏒 JUGA AMB ELL!</button>
- </div>
+   </div>
+  </div>
+
+  <!-- barra fixa de baix -->
+  <div class="sel-dock">
+  <div class="actions">
+    <button id="random" class="btn ghost">🎲 ATZAR</button>
+    <button id="choose" class="btn main">🏒 JUGA!</button>
+    <button id="replay" class="btn ghost">🔊 VEU</button>
+  </div>
+  <div id="roster" class="roster"></div>
+  </div>
 </section>
 
 <!-- CHOSEN -->
@@ -165,10 +169,10 @@
 
 <div id="flash"></div>
 <div id="rotate"><div>📱</div>Gira el mòbil</div>
-<script src="data.js?v=23" charset="utf-8"></script>
-<script src="app.js?v=23" charset="utf-8"></script>
-<script src="pixel.js?v=23" charset="utf-8"></script>
-<script src="game-data.js?v=23" charset="utf-8"></script>
-<script src="game.js?v=23" charset="utf-8"></script>
+<script src="data.js?v=26" charset="utf-8"></script>
+<script src="app.js?v=26" charset="utf-8"></script>
+<script src="pixel.js?v=26" charset="utf-8"></script>
+<script src="game-data.js?v=26" charset="utf-8"></script>
+<script src="game.js?v=26" charset="utf-8"></script>
 </body>
 </html>
