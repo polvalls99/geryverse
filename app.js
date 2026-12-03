@@ -247,7 +247,7 @@
   }
 
   /* ================= BUILD ================= */
-  const track = $("#track"), roster = $("#roster"), stage = $("#stage");
+  const track = $("#track"), stage = $("#stage");
   const cards = G.map((g, i) => {
     const c = document.createElement("div");
     c.className = "card"; c.style.setProperty("--c", g.color);
@@ -255,15 +255,6 @@
     track.appendChild(c);
     c._col = c.querySelector(".col");
     return c;
-  });
-  const thumbs = G.map((g, i) => {
-    const b = document.createElement("button");
-    b.setAttribute("aria-label", g.name);
-    b.style.setProperty("--c", g.color);
-    b.innerHTML = `<img src="img/${g.id}.webp" alt="">`;
-    b.addEventListener("click", () => { if (!spinning) go(nearest(i)); });
-    roster.appendChild(b);
-    return b;
   });
 
   const mod = (n) => ((n % N) + N) % N;
@@ -316,9 +307,6 @@
     nm.textContent = g.name; nm.classList.remove("in"); void nm.offsetWidth; nm.classList.add("in");
     renderStats($("#stats"), g);
     fillProfile(g);
-    thumbs.forEach((t, i) => t.classList.toggle("on", i === idx));
-    const t = thumbs[idx];
-    roster.scrollTo({ left: t.offsetLeft - roster.clientWidth / 2 + t.clientWidth / 2, behavior: "smooth" });
   }
 
   // perfil de sota (es veu lliscant cap avall a la selecció)
