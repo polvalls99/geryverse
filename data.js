@@ -7,7 +7,7 @@
 // ============================================================
 window.GERYS = [
   {
-    id: "porter", name: "GERARD NPC", title: "El Tòxic", cls: "Tanc · Porter",
+    id: "porter", name: "YERRY MINA", title: "El Tòxic", cls: "Tanc · Porter",
     color: "#ff6a1a",
     bio: "El Gerard de cada partit. Viu a la porteria i allà dins tot és culpa dels altres: si li marquen, és del defensa; si no li marquen, és mèrit seu. Ha cridat més «calvo» que aturades ha fet, i això que en fa moltes.",
     stats: [["MALA LLET", 10], ["PACIÈNCIA", 1], ["«CALVOS» / PARTIT", 10, "∞"], ["AUTOCRÍTICA", 0]],
@@ -63,7 +63,7 @@ window.GERYS = [
     line: "[whispers] No em miris així... que al final no sabré si he vingut a jugar o a enamorar-te. Concentra't... que avui estic especialment guapo.",
   },
   {
-    id: "playboy", name: "GERARD PLAYBOY", title: "El Folleti", cls: "Xulo · VIP",
+    id: "playboy", name: "DON GERARDÓN", title: "El Folleti", cls: "Xulo · VIP",
     color: "#ff2e63",
     bio: "Viu a la zona VIP i només en surt per jugar partits. Està convençut que tothom qui el mira està enamorat d'ell, inclòs l'àrbitre. El seu cardio ve de la pista de ball i la seva dieta és a base de cubates i cireres.",
     stats: [["XULERIA", 10], ["RIZZ", 10], ["CUBATES", 9], ["HORES DE SON", 1]],
