@@ -66,6 +66,38 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 #intro.power .crt-line{animation:crtLine .7s ease-out forwards}
 @keyframes crtLine{0%{opacity:1;transform:scaleX(0)}35%{opacity:1;transform:scaleX(1)}65%{opacity:.9;transform:scaleX(1) scaleY(260)}100%{opacity:0;transform:scaleX(1) scaleY(420)}}
 #intro .crt{opacity:0;visibility:hidden}
+/* ---- portada del joc ---- */
+#intro .cover{justify-content:space-between;gap:0;overflow:hidden;
+  padding:max(26px,env(safe-area-inset-top)) 16px max(22px,env(safe-area-inset-bottom))}
+.cover-wall{position:absolute;left:-40%;right:-40%;top:-10%;bottom:-10%;display:flex;flex-direction:column;justify-content:center;gap:12px;
+  transform:rotate(-14deg);opacity:.42;pointer-events:none}
+.cw-row{display:flex;gap:12px;width:max-content;animation:cwScroll 60s linear infinite}
+.cw-row.rev{animation-direction:reverse;animation-duration:75s}
+#intro:not(.on) .cw-row,.screen:not(.active) .cw-row{animation-play-state:paused}
+.cw-row img{width:82px;height:110px;object-fit:cover;border-radius:8px;display:block;border:2px solid rgba(255,255,255,.12)}
+@keyframes cwScroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.cover-shade{position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(ellipse 70% 38% at 50% 56%,rgba(255,62,201,.35),transparent 70%),
+    linear-gradient(180deg,#07060b 0%,rgba(7,6,11,.55) 26%,rgba(7,6,11,.25) 50%,rgba(7,6,11,.7) 74%,#07060b 100%),
+    repeating-linear-gradient(0deg,rgba(0,0,0,.22) 0 1px,transparent 1px 3px)}
+.cover-top,.cover-bottom{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;gap:10px}
+.cover-kicker{font-family:"Press Start 2P",monospace;font-size:9px;letter-spacing:.14em;color:#ffd166;text-shadow:0 0 10px rgba(255,209,102,.6)}
+.cover .logo{font-size:clamp(40px,12.6vw,88px)}
+.cover-sub{font-family:"Press Start 2P",monospace;font-size:10px;letter-spacing:.12em;color:#fff;
+  background:#ff3ec9;padding:7px 10px;box-shadow:4px 4px 0 #000;transform:rotate(-2deg)}
+.cover-hero{position:relative;z-index:1;flex:1;width:100%;max-width:440px;min-height:0}
+.ch-card{position:absolute;left:50%;top:50%;width:min(42vw,190px);aspect-ratio:3/4;margin-left:calc(min(42vw,190px) / -2);margin-top:calc(min(42vw,190px) * -.62);
+  border-radius:12px;overflow:hidden;border:3px solid var(--c);background:#111;
+  box-shadow:0 0 26px color-mix(in srgb,var(--c) 60%,transparent),0 18px 40px rgba(0,0,0,.8);
+  transform:translate(var(--x),var(--y)) rotate(var(--r)) scale(var(--s));z-index:var(--z);opacity:0}
+.ch-card img{width:100%;height:100%;object-fit:cover;display:block}
+.ch-card b{position:absolute;left:0;right:0;bottom:0;padding:14px 4px 5px;font-family:"Press Start 2P",monospace;font-size:7px;
+  text-align:center;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.85));white-space:nowrap;overflow:hidden}
+#intro.on .ch-card{animation:heroIn .6s cubic-bezier(.2,1.3,.4,1) var(--d) forwards}
+@keyframes heroIn{0%{opacity:0;transform:translate(var(--x),calc(var(--y) + 140px)) rotate(0deg) scale(var(--s))}
+  100%{opacity:1;transform:translate(var(--x),var(--y)) rotate(var(--r)) scale(var(--s))}}
+.cover .start{margin-top:4px}
+.cover-foot{font-family:"Press Start 2P",monospace;font-size:7px;letter-spacing:.1em;color:#777;margin-top:6px}
 #intro.on .crt{opacity:1;visibility:visible;animation:crtIn .5s ease-out}
 @keyframes crtIn{0%{transform:scaleY(.04);opacity:.3}55%{transform:scaleY(1.06);opacity:1}100%{transform:none}}
 .intro-tag{font-size:12px;letter-spacing:.35em;color:var(--dim)}
@@ -224,9 +256,9 @@ button,.card,.stage{touch-action:manipulation}
 .btn.main{padding:13px 24px;font-size:19px;min-height:54px}
 .actions{gap:8px}
 .ch-scroll{overscroll-behavior:contain}
-.hint{position:absolute;left:50%;bottom:10px;translate:-50% 0;z-index:41;font-family:"Bungee";font-size:12px;letter-spacing:.15em;
+.hint{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);z-index:41;font-family:"Bungee";font-size:12px;letter-spacing:.15em;
   padding:6px 12px;border-radius:999px;background:rgba(0,0,0,.6);pointer-events:none;animation:hint 2.4s ease-in-out 3 forwards}
-@keyframes hint{0%,100%{opacity:0;transform:translateX(30px)}20%,60%{opacity:1;transform:translateX(-30px)}}
+@keyframes hint{0%,100%{opacity:0;transform:translateX(-50%) translateX(30px)}20%,60%{opacity:1;transform:translateX(-50%) translateX(-30px)}}
 #rotate{position:fixed;inset:0;z-index:100;display:none;place-items:center;align-content:center;gap:10px;background:#07060b;
   font-family:"Bungee";font-size:18px;letter-spacing:.1em;text-align:center}
 #rotate div{font-size:56px;animation:rot 1.6s ease-in-out infinite}
@@ -245,7 +277,7 @@ button,.card,.stage{touch-action:manipulation}
 .g-scene.shake{animation:shake .35s}
 .px{image-rendering:pixelated;image-rendering:crisp-edges}
 .g-bg{position:absolute;left:0;top:0}
-.g-banner{position:absolute;z-index:1;left:50%;translate:-50% 0;white-space:nowrap;font-family:"Press Start 2P",monospace;
+.g-banner{position:absolute;z-index:1;left:50%;transform:translateX(-50%);white-space:nowrap;font-family:"Press Start 2P",monospace;
   font-size:clamp(9px,2.8vw,12px);color:var(--accent);padding:5px 8px;background:#0b0816;
   border:3px solid var(--accent);box-shadow:4px 4px 0 #000}
 .g-goal{position:absolute;z-index:2}
@@ -344,40 +376,40 @@ button,.card,.stage{touch-action:manipulation}
 
 /* efectes */
 .g-fx{position:absolute;inset:0;z-index:6;pointer-events:none}
-.g-p{position:absolute;translate:-50% -50%;animation:pfly 1.3s ease-out forwards;opacity:0}
-@keyframes pfly{0%{opacity:1;transform:none}100%{opacity:0;transform:translate(var(--dx),var(--dy)) rotate(var(--r))}}
+.g-p{position:absolute;transform:translate(-50%,-50%);animation:pfly 1.3s ease-out forwards;opacity:0}
+@keyframes pfly{0%{opacity:1;transform:translate(-50%,-50%)}100%{opacity:0;transform:translate(-50%,-50%) translate(var(--dx),var(--dy)) rotate(var(--r))}}
 .g-falcon{position:absolute;z-index:7;transition:transform .4s ease-out;transform:scaleX(1)}
 .g-half{position:absolute;background:center/100% 100% no-repeat;
   animation:half 1s ease-in forwards}
 .g-half.l{clip-path:inset(0 50% 0 0)}.g-half.r{clip-path:inset(0 0 0 50%)}
 @keyframes half{100%{transform:translate(var(--dx),110px) rotate(calc(var(--dx) * 2deg / 1px));opacity:0}}
 .g-slash{position:absolute;width:180px;height:6px;background:#fff;box-shadow:0 6px 0 #e0303e;
-  translate:-50% -50%;rotate:-28deg;animation:slash .5s ease-out forwards}
-@keyframes slash{0%{transform:scaleX(0)}40%{transform:scaleX(1)}100%{transform:scaleX(1);opacity:0}}
+  transform:translate(-50%,-50%) rotate(-28deg);animation:slash .5s ease-out forwards}
+@keyframes slash{0%{transform:translate(-50%,-50%) rotate(-28deg) scaleX(0)}40%{transform:translate(-50%,-50%) rotate(-28deg) scaleX(1)}100%{transform:translate(-50%,-50%) rotate(-28deg) scaleX(1);opacity:0}}
 
-.g-bubble{position:absolute;z-index:8;translate:-50% -100%;max-width:min(88vw,360px);width:max-content;text-align:center;
+.g-bubble{position:absolute;z-index:20;transform:translate(-50%,-100%);-webkit-transform:translate(-50%,-100%);will-change:transform,opacity;max-width:min(88vw,360px);width:max-content;text-align:center;
   background:#fff;color:#111;font-family:"Press Start 2P",monospace;font-size:10px;line-height:1.6;padding:9px 11px;
   border:3px solid #111;box-shadow:4px 4px 0 rgba(0,0,0,.55);opacity:0;pointer-events:none}
-.g-bubble::after{content:"";position:absolute;left:50%;bottom:-12px;width:9px;height:9px;translate:-50% 0;background:#fff;
+.g-bubble::after{content:"";position:absolute;left:50%;bottom:-12px;width:9px;height:9px;margin-left:-4.5px;background:#fff;
   box-shadow:3px 0 0 #111,-3px 0 0 #111,0 3px 0 #111}
 .g-bubble.on{animation:bub 3s ease-out forwards}
-@keyframes bub{0%{opacity:0;transform:translateY(8px)}8%{opacity:1;transform:none}85%{opacity:1}100%{opacity:0}}
-.g-label{position:absolute;z-index:8;left:50%;top:56%;translate:-50% 0;width:max-content;max-width:92vw;text-align:center;
+@keyframes bub{0%{opacity:0;transform:translate(-50%,-100%) translateY(8px)}8%{opacity:1;transform:translate(-50%,-100%)}85%{opacity:1;transform:translate(-50%,-100%)}100%{opacity:0;transform:translate(-50%,-100%)}}
+.g-label{position:absolute;z-index:20;left:50%;top:56%;transform:translateX(-50%);will-change:transform,opacity;width:max-content;max-width:92vw;text-align:center;
   font-family:"Press Start 2P",monospace;font-size:9px;line-height:1.6;padding:8px 10px;background:var(--accent);color:#000;
   border:3px solid #000;box-shadow:4px 4px 0 #000;opacity:0;pointer-events:none}
 .g-label.on{animation:lab 2.6s ease-out forwards}
-@keyframes lab{0%{opacity:0;transform:translateX(-40px)}10%{opacity:1;transform:none}85%{opacity:1}100%{opacity:0;transform:translateX(40px)}}
-.g-big{position:absolute;z-index:9;left:50%;top:44%;translate:-50% -50%;font-family:"Press Start 2P",monospace;font-size:clamp(28px,10vw,52px);
+@keyframes lab{0%{opacity:0;transform:translateX(-50%) translateX(-40px)}10%{opacity:1;transform:translateX(-50%)}85%{opacity:1;transform:translateX(-50%)}100%{opacity:0;transform:translateX(-50%) translateX(40px)}}
+.g-big{position:absolute;z-index:21;left:50%;top:44%;transform:translate(-50%,-50%);will-change:transform,opacity;font-family:"Press Start 2P",monospace;font-size:clamp(28px,10vw,52px);
   white-space:nowrap;opacity:0;pointer-events:none}
 .g-big.goal{color:#ffe14d;text-shadow:4px 4px 0 #000,-2px -2px 0 #000,2px -2px 0 #000,-2px 2px 0 #000}
 .g-big.save{color:#ff4d4d;text-shadow:4px 4px 0 #000,-2px -2px 0 #000,2px -2px 0 #000,-2px 2px 0 #000}
 .g-big.miss{color:#ddd;text-shadow:4px 4px 0 #000,-2px -2px 0 #000,2px -2px 0 #000,-2px 2px 0 #000}
 .g-big.on{animation:bigin 1.6s cubic-bezier(.2,1.4,.4,1) forwards}
-@keyframes bigin{0%{opacity:0;transform:scale(2.2)}12%{opacity:1;transform:scale(1)}20%{transform:scale(1.1)}28%{transform:scale(1)}80%{opacity:1}100%{opacity:0}}
-.g-hint{position:absolute;z-index:8;left:50%;bottom:26%;translate:-50% 0;font-family:"Press Start 2P",monospace;font-size:9px;
+@keyframes bigin{0%{opacity:0;transform:translate(-50%,-50%) scale(2.2)}12%{opacity:1;transform:translate(-50%,-50%) scale(1)}20%{transform:translate(-50%,-50%) scale(1.1)}28%{transform:translate(-50%,-50%) scale(1)}80%{opacity:1;transform:translate(-50%,-50%)}100%{opacity:0;transform:translate(-50%,-50%)}}
+.g-hint{position:absolute;z-index:20;left:50%;bottom:26%;transform:translateX(-50%);font-family:"Press Start 2P",monospace;font-size:9px;
   padding:8px 10px;background:#000;border:2px solid #fff;opacity:0;pointer-events:none;white-space:nowrap}
 .g-hint.on{opacity:1;animation:ghint 1.4s ease-in-out infinite}
-@keyframes ghint{50%{transform:translateY(-8px)}}
+@keyframes ghint{0%,100%{transform:translateX(-50%)}50%{transform:translateX(-50%) translateY(-8px)}}
 
 /* HUD */
 .g-hud{position:absolute;z-index:10;left:0;right:0;top:0;display:flex;align-items:center;gap:10px;
@@ -390,14 +422,14 @@ button,.card,.stage{touch-action:manipulation}
 .g-who div{min-width:0}
 .g-score{text-align:center}
 .g-score b{display:block;font-family:"Press Start 2P",monospace;font-weight:400;font-size:20px;line-height:1.1;color:var(--accent);text-shadow:3px 3px 0 #000}
-.g-dots{position:absolute;z-index:10;left:50%;translate:-50% 0;top:calc(max(12px,env(safe-area-inset-top)) + 56px);display:flex;gap:8px}
+.g-dots{position:absolute;z-index:10;left:50%;transform:translateX(-50%);top:calc(max(12px,env(safe-area-inset-top)) + 56px);display:flex;gap:8px}
 .g-dots i{width:14px;height:14px;border:3px solid rgba(255,255,255,.4);background:#000;transition:background .2s}
 .g-dots i.goal{background:#3fdc6a;border-color:#fff}
 .g-dots i.save{background:#ff4d4d;border-color:#fff}
 .g-dots i.cur{border-color:var(--accent);animation:blink 1s steps(2) infinite}
 
 /* final */
-.g-end{position:absolute;z-index:20;inset:0;display:grid;place-items:center;padding:20px;background:rgba(5,4,8,.86);
+.g-end{position:absolute;z-index:30;inset:0;display:grid;place-items:center;padding:20px;background:rgba(5,4,8,.86);
   opacity:0;pointer-events:none;transition:opacity .4s}
 .g-end.on{opacity:1;pointer-events:auto}
 .g-end-card{width:100%;max-width:400px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:10px}

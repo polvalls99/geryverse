@@ -422,6 +422,21 @@
   }
   try { initAudio(); ["sfx_coin", "sfx_power"].forEach(loadVoice); } catch (e) {}   // precàrrega
 
+  // PORTADA: mur de Gerards de fons + 5 personatges en ventall
+  (function buildCover() {
+    const ids = G.map((g) => g.id);
+    document.querySelectorAll(".cw-row").forEach((row, r) => {
+      const order = ids.slice(r * 3).concat(ids.slice(0, r * 3));      // cada fila comença per un altre
+      row.innerHTML = order.concat(order).map((id) => `<img src="img/g/${id}.webp" alt="" loading="lazy">`).join("");
+    });
+    const hero = [["anime", -2], ["samurai", -1], ["mariachi", 1], ["boss", 2], ["porter", 0]];   // el del mig, l'últim (a sobre)
+    $(".cover-hero").innerHTML = hero.map(([id, k]) => {
+      const g = G.find((x) => x.id === id), a = Math.abs(k);
+      const st = `--c:${g.color};--x:${k * 50}%;--y:${a * 7 + a * a * 2}%;--r:${k * 9}deg;--s:${a ? 1 - a * 0.1 : 1.12};--z:${10 - a};--d:${0.15 + a * 0.12}s`;
+      return `<div class="ch-card" style="${st}"><img src="img/${id}.webp" alt=""><b>${g.name}</b></div>`;
+    }).join("");
+  })();
+
   function start() {
     if (screen !== "intro") return;
     unlock();
