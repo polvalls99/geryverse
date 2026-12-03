@@ -145,6 +145,14 @@
   function showBig(text, cls) {
     big.textContent = text; big.className = "g-big " + cls; void big.offsetWidth; big.classList.add("on");
   }
+  // frase + el seu àudio (audio/<id>_gol1.mp3, _gol2..., _parada1...), sense repetir la mateixa seguida
+  const lastLine = {};
+  function sayLine(kind, file) {
+    const arr = cfg.lines[kind]; let i = Math.floor(Math.random() * arr.length);
+    if (arr.length > 1 && i === lastLine[kind]) i = (i + 1) % arr.length;
+    lastLine[kind] = i;
+    say(GV.clean(arr[i])); GV.playVoice(`${ch.id}_${file}${i + 1}`);
+  }
   function say(text) {
     bubble.textContent = text;
     bubble.style.left = L.cx + "px"; bubble.style.top = L.gT - 8 + "px";
@@ -351,7 +359,7 @@
     if (isGoal) {
       showBig("GOOOL!", "goal"); GV.flash(); shake(); GV.vibrate([40, 40, 80]); sfx.cheer();
       const r = cfg.onGoal; if (r) { if (!d.special || d.act === "aside") act(r.act, 1600); burst(r.burst, fxX, fxY, 9); }
-      say(pick(cfg.lines.goal)); GV.playVoice(`${ch.id}_gol`);
+      sayLine("goal", "gol");
     } else {
       const txt = d.result === "post" ? "PAL!" : d.result === "miss" ? "FORA!" : "ATURADA!";
       showBig(txt, d.result === "save" ? "save" : "miss");
@@ -359,7 +367,7 @@
       sfx.sad();
       const r = cfg.onSave;
       if (r && d.result === "save") { if (!d.special) act(r.act, 1600); burst(r.burst, fxX, fxY, 9); }
-      say(pick(cfg.lines.save)); GV.playVoice(`${ch.id}_parada`);
+      sayLine("save", "parada");
     }
     setProp(null, false);
 
@@ -463,7 +471,7 @@
     endEl.classList.remove("on");
     shotN = 0; goals = 0; results = []; used = {}; runId++;
     fx.innerHTML = ""; label.classList.remove("on"); bubble.classList.remove("on");
-    GV.loadVoice(`${ch.id}_gol`); GV.loadVoice(`${ch.id}_parada`);
+    cfg.lines.goal.forEach((_, i) => GV.loadVoice(`${ch.id}_gol${i + 1}`)); cfg.lines.save.forEach((_, i) => GV.loadVoice(`${ch.id}_parada${i + 1}`));
     requestAnimationFrame(() => {
       layout();
       gkEl.style.transition = "none"; gkEl.style.transform = "none"; pose = { x: 0, y: 0, rot: 0 };

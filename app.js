@@ -33,6 +33,8 @@
   document.addEventListener("touchend", resume, { passive: true });
   document.addEventListener("click", resume);
 
+  // les frases poden portar etiquetes de veu tipus [whispers]: no es mostren
+  const clean = (t) => String(t).replace(/\[[^\]]*\]\s*/g, "").trim();
   function loadVoice(id) {
     if (buffers[id] !== undefined) return buffers[id];
     buffers[id] = fetch(`audio/${id}.mp3`)
@@ -45,7 +47,7 @@
   let voiceToken = 0;
   const speaking = (on, g) => {
     const sub = $("#sub");
-    if (on && g && screen === "select") { sub.textContent = g.line; sub.classList.add("on"); }
+    if (on && g && screen === "select") { sub.textContent = clean(g.line); sub.classList.add("on"); }
     else sub.classList.remove("on");
     $("#ch-quote").classList.toggle("speaking", !!on && screen === "chosen");
   };
@@ -422,7 +424,7 @@
     $("#ch-bio").textContent = g.bio;
     const [mv, ...desc] = g.move.split(" — ");
     $("#ch-move").innerHTML = `${mv}<small>${desc.join(" — ")}</small>`;
-    $("#ch-quote").textContent = `“${g.line}”`;
+    $("#ch-quote").textContent = `“${clean(g.line)}”`;
     $("#ch-scroll").scrollTop = 0;
     show("chosen");
     renderStats($("#ch-stats"), g);
@@ -458,7 +460,7 @@
   // API per al joc de penals (game.js)
   window.GV = {
     get ctx() { return ctx; }, get screen() { return screen; },
-    playVoice, stopVoice, loadVoice, blip, arp, whoosh, vibrate, flash, Music,
+    playVoice, stopVoice, loadVoice, clean, blip, arp, whoosh, vibrate, flash, Music,
   };
 
   // pre-render inicial (sense so)
