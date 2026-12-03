@@ -561,6 +561,23 @@
   }
   $("#choose").onclick = play;
   $("#replay").onclick = () => { playVoice(G[idx].id); pop(); vibrate(10); };
+  // en baixar cap al perfil, les cartes es fan petites (i es tornen a fer grans en pujar)
+  (function collapseOnScroll() {
+    const sc = $("#sel-scroll"), tr = $("#track"), st = $("#stage"), more = $("#sel-more");
+    let raf = 0;
+    const apply = () => {
+      raf = 0;
+      const y = sc.scrollTop, h = st.clientHeight || 1;
+      const p = Math.min(Math.max(y / (h * 0.8), 0), 1);
+      const e = p * p * (3 - 2 * p);                                   // suavitzat
+      const t0 = tr.offsetTop;                                         // on comença la carta dins l'escenari
+      const ty = Math.max(0, y - t0 + 6);                              // es queda enganxada a dalt mentre s'encongeix
+      tr.style.transform = p ? `translateY(${ty.toFixed(1)}px) scale(${(1 - e * 0.6).toFixed(3)})` : "";
+      tr.style.opacity = p ? String(Math.max(0, 1 - e * 1.05)) : "";
+      more.style.opacity = p ? String(Math.max(0, 1 - p * 3)) : "";
+    };
+    sc.addEventListener("scroll", () => { if (!raf) raf = requestAnimationFrame(apply); }, { passive: true });
+  })();
   $("#sel-more").onclick = () => { $("#sel-scroll").scrollTo({ top: $(".sel-main").offsetHeight - 4, behavior: "smooth" }); vibrate(8); };
   $("#ch-play").onclick = () => { playVoice(G[idx].id); vibrate(10); };
   $("#ch-back").onclick = () => history.back();
