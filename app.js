@@ -58,14 +58,14 @@
       if (!buf || token !== voiceToken) return;
       const src = ctx.createBufferSource();
       src.buffer = buf; src.connect(master); src.start();
-      current = src; speaking(true, g);
-      src.onended = () => { if (current === src) { current = null; speaking(false); } };
+      current = src; speaking(true, g); Music.duck(true);
+      src.onended = () => { if (current === src) { current = null; speaking(false); Music.duck(false); } };
     });
   }
   function stopVoice() {
     voiceToken++;
     speaking(false);
-    if (current) { try { current.stop(); } catch (e) {} current = null; }
+    if (current) { current.onended = null; try { current.stop(); } catch (e) {} current = null; Music.duck(false); }
   }
 
   // efectes de so sintetitzats (estil arcade)
@@ -88,6 +88,93 @@
     f.type = "bandpass"; f.frequency.setValueAtTime(400, t); f.frequency.exponentialRampToValueAtTime(4000, t + 0.5);
     g.gain.value = 0.22; s.buffer = b; s.connect(f); f.connect(g); g.connect(ctx.destination); s.start();
   }
+
+  /* ---------- MÚSICA DE FONS (chiptune original, generada en directe) ---------- */
+  const Music = (() => {
+    const BPM = 132, S = 60 / BPM / 4;          // durada d'una semicorxera
+    const mtof = (m) => 440 * Math.pow(2, (m - 69) / 12);
+    // progressió La m – Fa – Do – Sol (1 compàs cadascun, 16 passos)
+    const CH = [
+      { root: 45, notes: [57, 60, 64] },
+      { root: 41, notes: [53, 57, 60] },
+      { root: 48, notes: [55, 60, 64] },
+      { root: 43, notes: [55, 59, 62] },
+    ];
+    // melodia en corxeres (8 per compàs), 0 = silenci; dues variacions
+    const MEL = [
+      [76, 0, 72, 74, 76, 79, 76, 74,  72, 0, 69, 0, 72, 74, 72, 69,  67, 0, 72, 0, 76, 0, 79, 77,  74, 0, 0, 71, 74, 0, 0, 0],
+      [81, 0, 79, 76, 79, 0, 76, 74,  77, 0, 76, 74, 72, 0, 69, 72,  79, 0, 76, 0, 72, 74, 76, 79,  74, 76, 74, 71, 67, 0, 0, 0],
+    ];
+    let out, noise, timer = null, step = 0, next = 0, on = true, playing = false;
+
+    function setup() {
+      if (out) return;
+      out = ctx.createGain(); out.gain.value = 0; out.connect(ctx.destination);
+      const len = ctx.sampleRate * 0.5; noise = ctx.createBuffer(1, len, ctx.sampleRate);
+      const d = noise.getChannelData(0); for (let i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
+    }
+    function tone(t, midi, dur, type, vol) {
+      const o = ctx.createOscillator(), g = ctx.createGain();
+      o.type = type; o.frequency.value = mtof(midi);
+      g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+      o.connect(g); g.connect(out); o.start(t); o.stop(t + dur + 0.02);
+    }
+    function kick(t) {
+      const o = ctx.createOscillator(), g = ctx.createGain();
+      o.frequency.setValueAtTime(140, t); o.frequency.exponentialRampToValueAtTime(40, t + 0.12);
+      g.gain.setValueAtTime(0.9, t); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.18);
+      o.connect(g); g.connect(out); o.start(t); o.stop(t + 0.2);
+    }
+    function hit(t, freq, dur, vol) {
+      const s = ctx.createBufferSource(), f = ctx.createBiquadFilter(), g = ctx.createGain();
+      s.buffer = noise; f.type = "highpass"; f.frequency.value = freq;
+      g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+      s.connect(f); f.connect(g); g.connect(out); s.start(t); s.stop(t + dur + 0.02);
+    }
+    function schedule(i, t) {
+      const bar = Math.floor(i / 16) % 4, s16 = i % 16, loop = Math.floor(i / 64);
+      const ch = CH[bar];
+      // baix: corxeres alternant octava
+      if (s16 % 2 === 0) tone(t, ch.root + (s16 % 4 === 2 ? 12 : 0), S * 1.8, "triangle", 0.5);
+      // arpegi suau
+      tone(t, ch.notes[s16 % 3] + 12, S * 0.9, "square", 0.045);
+      // melodia (la primera volta només ritme, per entrar de mica en mica)
+      if (loop > 0 && s16 % 2 === 0) {
+        const m = MEL[loop % 2][bar * 8 + s16 / 2];
+        if (m) tone(t, m, S * 1.9, "square", 0.09);
+      }
+      // bateria
+      if (s16 === 0 || s16 === 8 || s16 === 10) kick(t);
+      if (s16 === 4 || s16 === 12) hit(t, 1500, 0.14, 0.35);
+      if (s16 % 2 === 1) hit(t, 7000, 0.03, 0.12);
+    }
+    function tick() {
+      while (next < ctx.currentTime + 0.12) { schedule(step, next); step++; next += S; }
+    }
+    function start() {
+      if (!ctx || playing || !on) return;
+      setup(); playing = true;
+      next = ctx.currentTime + 0.08;
+      out.gain.cancelScheduledValues(ctx.currentTime);
+      out.gain.setValueAtTime(0, ctx.currentTime);
+      out.gain.linearRampToValueAtTime(0.16, ctx.currentTime + 1.5);
+      timer = setInterval(tick, 25); tick();
+    }
+    function stop() {
+      if (!playing) return;
+      playing = false; clearInterval(timer);
+      out.gain.cancelScheduledValues(ctx.currentTime);
+      out.gain.setTargetAtTime(0, ctx.currentTime, 0.05);
+    }
+    // baixa la música quan parla un personatge
+    function duck(down) {
+      if (!out || !playing) return;
+      out.gain.cancelScheduledValues(ctx.currentTime);
+      out.gain.setTargetAtTime(down ? 0.035 : 0.16, ctx.currentTime, down ? 0.05 : 0.4);
+    }
+    function toggle() { on = !on; on ? start() : stop(); return on; }
+    return { start, stop, duck, toggle, get on() { return on; } };
+  })();
 
   // equalitzador que es mou amb la veu
   const eqBars = [...document.querySelectorAll("#eq i")];
@@ -286,8 +373,23 @@
     flash();
     layout(); paint();
     show("select");
+    Music.start();
     setTimeout(() => playVoice(G[idx].id), 450);
   }
+
+  const musicBtn = $("#music");
+  musicBtn.onclick = (e) => {
+    e.stopPropagation();
+    musicBtn.classList.toggle("off", !Music.toggle());
+  };
+  musicBtn.addEventListener("pointerdown", (e) => e.stopPropagation());
+
+  // mòbil bloquejat o canvi d'app: atura la música; en tornar, la reprèn
+  document.addEventListener("visibilitychange", () => {
+    if (!ctx) return;
+    if (document.hidden) { Music.stop(); stopVoice(); }
+    else if (screen !== "intro") { resume(); Music.start(); }
+  });
   $("#intro").addEventListener("click", start);
 
   function choose() {
