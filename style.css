@@ -81,6 +81,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
     linear-gradient(180deg,#07060b 0%,rgba(7,6,11,.55) 26%,rgba(7,6,11,.25) 50%,rgba(7,6,11,.7) 74%,#07060b 100%),
     repeating-linear-gradient(0deg,rgba(0,0,0,.22) 0 1px,transparent 1px 3px)}
 .cover-top,.cover-bottom{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;gap:10px}
+.cover-top{margin-top:8vh}
 .cover-kicker{font-family:"Press Start 2P",monospace;font-size:9px;letter-spacing:.14em;color:#ffd166;text-shadow:0 0 10px rgba(255,209,102,.6)}
 .cover .logo{font-size:clamp(40px,12.6vw,88px)}
 .cover-sub{font-family:"Press Start 2P",monospace;font-size:10px;letter-spacing:.12em;color:#fff;
