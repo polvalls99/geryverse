@@ -184,11 +184,13 @@
     const tick = () => {
       analyser.getByteFrequencyData(data);
       let sum = 0;
-      eqBars.forEach((b, i) => {
-        const v = data[2 + i * 3] / 255; sum += v;
-        b.style.height = 3 + v * 15 + "px";
-      });
-      eqEl.classList.toggle("on", sum > 0.3);
+      if (current || eqEl.classList.contains("on")) {
+        eqBars.forEach((b, i) => {
+          const v = data[2 + i * 3] / 255; sum += v;
+          b.style.height = 3 + v * 15 + "px";
+        });
+        eqEl.classList.toggle("on", sum > 0.3);
+      }
       requestAnimationFrame(tick);
     };
     tick();
@@ -199,8 +201,9 @@
   const cards = G.map((g, i) => {
     const c = document.createElement("div");
     c.className = "card"; c.style.setProperty("--c", g.color);
-    c.innerHTML = `<img src="img/${g.id}.webp" alt="${g.name}" draggable="false"><span class="num">${String(i + 1).padStart(2, "0")}</span>`;
+    c.innerHTML = `<img class="gray" src="img/g/${g.id}.webp" alt="" draggable="false"><img class="col" src="img/${g.id}.webp" alt="${g.name}" draggable="false"><span class="num">${String(i + 1).padStart(2, "0")}</span>`;
     track.appendChild(c);
+    c._col = c.querySelector(".col");
     return c;
   });
   const thumbs = G.map((g, i) => {
@@ -208,7 +211,7 @@
     b.setAttribute("aria-label", g.name);
     b.style.setProperty("--c", g.color);
     b.innerHTML = `<img src="img/${g.id}.webp" alt="">`;
-    b.addEventListener("click", () => go(nearest(i)));
+    b.addEventListener("click", () => { if (!spinning) go(nearest(i)); });
     roster.appendChild(b);
     return b;
   });
@@ -225,22 +228,28 @@
         `translateX(${x}%) translateZ(${-a * 150}px) rotateY(${-s * k * 34}deg) scale(${1 - k * 0.2})`;
       c.style.zIndex = String(100 - Math.round(a * 10));
       c.style.opacity = a > 3.2 ? 0 : 1;
-      c.style.filter = `grayscale(${Math.min(a * 1.6, 1)}) brightness(${1 - Math.min(a * 1.4, 1) * 0.7}) contrast(${1 + k * 0.1})`;
+      c._col.style.opacity = String(1 - Math.min(a * 1.6, 1));
       c.classList.toggle("on", a < 0.5);
     });
   }
 
-  function setIdx(newIdx) {
+  function setIdx(newIdx, light) {
     if (newIdx === idx) return false;
     idx = newIdx;
-    paint();
+    if (light) {
+      // durant la ruleta només actualitzem el mínim (sense fons, barres ni animacions)
+      root.style.setProperty("--accent", G[idx].color);
+      $("#counter").textContent = `${String(idx + 1).padStart(2, "0")}/${N}`;
+      $("#name").textContent = G[idx].name;
+      $("#epithet").textContent = G[idx].title;
+    } else paint();
     return true;
   }
 
   function paint() {
     const g = G[idx];
     root.style.setProperty("--accent", g.color);
-    $("#bg-img").style.backgroundImage = `url(img/${g.id}.webp)`;
+    $("#bg-img").style.backgroundImage = `url(img/bg/${g.id}.webp)`;
     $("#counter").textContent = `${String(idx + 1).padStart(2, "0")}/${N}`;
     $("#epithet").textContent = g.title;
     const nm = $("#name");
@@ -283,7 +292,7 @@
   const step = () => track.clientWidth * 0.74; // px de dit per passar un personatge
 
   stage.addEventListener("pointerdown", (e) => {
-    if (screen !== "select") return;
+    if (screen !== "select" || spinning) return;
     drag = { x0: e.clientX, y0: e.clientY, pos0: pos, lastX: e.clientX, lastT: performance.now(), v: 0, moved: false, id: e.pointerId };
   });
 
@@ -336,7 +345,7 @@
 
   // tocar una carta: la del mig torna a dir la frase, les dels costats s'hi va
   track.addEventListener("click", (e) => {
-    if (stage.dataset.justDragged) return;
+    if (stage.dataset.justDragged || spinning) return;
     const c = e.target.closest(".card"); if (!c) return;
     const i = cards.indexOf(c);
     if (i === idx) { playVoice(G[idx].id); pop(); vibrate(10); }
@@ -345,15 +354,21 @@
 
   $("#replay").onclick = () => { playVoice(G[idx].id); pop(); vibrate(10); };
 
+  let spinning = false;
   $("#random").onclick = () => {
+    if (spinning) return;
+    spinning = true; document.body.classList.add("spinning");
     const n = 14 + Math.floor(Math.random() * N);
-    let k = 0, delay = 45;
+    let k = 0, delay = 60;
     stopVoice();
     const spin = () => {
-      pos += 1; layout(); setIdx(mod(pos)); blip(400 + k * 20, 0.04); vibrate(4);
+      pos += 1; layout(); setIdx(mod(pos), true); blip(400 + k * 20, 0.04);
       k++;
-      if (k < n) { delay *= 1.12; setTimeout(spin, delay); }
-      else { pop(); arp([523, 659, 784]); vibrate([20, 40, 30]); playVoice(G[idx].id); }
+      if (k < n) { delay = Math.min(delay * 1.1, 380); setTimeout(spin, delay); }
+      else {
+        spinning = false; document.body.classList.remove("spinning");
+        paint(); pop(); arp([523, 659, 784]); vibrate([20, 40, 30]); playVoice(G[idx].id);
+      }
     };
     spin();
   };
@@ -420,7 +435,7 @@
     stopVoice(); blip(330, 0.08); flash();
     show("select");
   }
-  $("#choose").onclick = choose;
+  $("#choose").onclick = () => { if (!spinning) choose(); };
   $("#ch-play").onclick = () => { playVoice(G[idx].id); vibrate(10); };
   $("#ch-back").onclick = () => history.back();
   // botó/gest "enrere" del mòbil: torna al carrusel en lloc de sortir de la web
