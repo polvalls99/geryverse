@@ -113,10 +113,6 @@
   }
   let ballPos = { x: 0, y: 0, s: 1, r: 0 };
 
-  function moveGK(dx, dy, rot, dur) {
-    gkEl.style.transition = `transform ${dur}s cubic-bezier(.2,.8,.3,1)`;
-    gkEl.style.transform = `translate(${dx}px, ${dy}px) rotate(${rot}deg)`;
-  }
   function act(name, ms = 1400) {
     gkIn.className = `gk-in act-${name}`;
     clearTimeout(act._t);
@@ -163,57 +159,117 @@
     $("#g-goals").textContent = goals;
   }
 
+  /* ================= PORTER: POSICIÓ I COS ================= */
+  // pose = { x: desplaçament lateral (px), y: salt (px, negatiu = amunt), rot: graus }
+  let pose = { x: 0, y: 0, rot: 0 };
+  const gauss = () => { let u = 0, v = 0; while (!u) u = Math.random(); while (!v) v = Math.random(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); };
+
+  function moveGK(x, y, rot, dur, ease = "cubic-bezier(.25,.8,.35,1)") {
+    pose = { x, y, rot };
+    gkEl.style.transition = `transform ${dur}s ${ease}`;
+    gkEl.style.transform = `translate(${x}px, ${y}px) rotate(${rot}deg)`;
+  }
+
+  // Zones del cos del sprite (en píxels d'art, origen als patins, al mig). Són les parts que poden tocar la bola.
+  const HIT = [
+    [-11, -62, 11, 0],   // cap, cos i espinilleres
+    [-24, -40, 17, -22], // braços + guarda
+    [-12, -8, 22, 0],    // patins + pala del stick
+  ];
+  // la bola (punt Q en px de pantalla) toca el porter amb aquesta pose?
+  function touches(p, qx, qy) {
+    const P = L.P, px0 = L.cx + p.x, py0 = L.gB + 2 * P + p.y;   // punt de gir: patins
+    const vx = qx - px0, vy = qy - py0, t = (p.rot * Math.PI) / 180;
+    const lx = (vx * Math.cos(t) + vy * Math.sin(t)) / P, ly = (-vx * Math.sin(t) + vy * Math.cos(t)) / P;
+    const m = 2.5; // radi de la bola
+    return HIT.some(([x0, y0, x1, y1]) => lx >= x0 - m && lx <= x1 + m && ly >= y0 - m && ly <= y1 + m);
+  }
+
+  // pose necessària perquè el cos del porter passi pel punt A
+  function poseFor(ax, ay) {
+    const P = L.P, dx = ax - L.cx, h = L.gB + 2 * P - ay;
+    const maxSlide = L.gW * 0.2, body = 52 * P, maxJump = L.gH * 0.3;
+    let x, rot = 0, y = 0;
+    if (Math.abs(dx - pose.x) < L.gW * 0.09) x = dx;                       // a prop: només llisca
+    else {
+      x = pose.x + clamp((dx - pose.x) * 0.5, -maxSlide, maxSlide);         // llisca una mica...
+      rot = clamp((Math.atan2(dx - x, Math.max(h, 4 * P)) * 180) / Math.PI, -82, 82); // ...i s'estira
+    }
+    const reach = Math.hypot(dx - x, h);
+    if (reach > body) y = -Math.min(reach - body * 0.92, maxJump);           // salta per als xuts alts
+    return { x, y, rot };
+  }
+
   /* ================= LÒGICA D'UN XUT ================= */
-  function decide(shot) {
-    // fora o pal
-    if (shot.miss) return { result: "miss", ball: "normal" };
-    if (shot.post) return { result: "post", ball: "normal" };
-    // especials del personatge
+  function pickSpecial(shot, natural) {
     for (const sp of cfg.specials || []) {
       if (sp.cond && !sp.cond(shot)) continue;
+      // per defecte: les especials que salven només surten si anava a ser gol, i al revés
+      const when = sp.when || (sp.result === "goal" ? "save" : "goal");
+      if (when !== "any" && when !== natural) continue;
       const n = used[sp.id] || 0;
-      const chance = sp.cond ? sp.chance : sp.chance * Math.pow(0.45, n);
+      const chance = sp.cond ? sp.chance : sp.chance * Math.pow(0.5, n);
       if (Math.random() < chance) { used[sp.id] = n + 1; return { ...sp, special: true }; }
     }
-    // xut normal: els racons i els xuts forts són més difícils
-    const corner = Math.max(Math.abs(shot.hx), shot.hy);
-    const p = clamp(cfg.skill * (1.2 - 0.55 * corner - 0.3 * shot.power), 0.04, 0.92);
-    return { result: Math.random() < p ? "save" : "goal", ball: "normal" };
+    return null;
   }
 
   async function shoot(shot) {
     const token = ++runId;
     state = "flying";
+    clearTimeout(shuffleT);
     hint.classList.remove("on");
-    const d = decide(shot);
-    const T = clamp(0.62 - shot.power * 0.26, 0.34, 0.62);
+    const T = clamp(0.66 - shot.power * 0.3, 0.34, 0.66);           // temps de vol de la bola
     sfx.shoot(); GV.vibrate(15);
 
-    // ---- porter: com reacciona ----
-    const dx = clamp(shot.tx - L.cx, -L.gW * 0.36, L.gW * 0.36);
-    const dy = shot.hy > 0.45 ? -(shot.hy - 0.35) * L.gH * 0.55 : 0;
-    const rot = clamp(dx / (L.gW / 2), -1, 1) * (Math.abs(shot.hx) > 0.3 ? 58 : 18);
-    const reactDelay = (1 - cfg.skill) * 120;
+    // ---- el porter llegeix el xut (o no) i decideix on es tira ----
+    const sk = cfg.skill;
+    const reads = Math.random() < clamp(sk * 1.15 + 0.1 - shot.power * 0.35, 0.05, 0.95);
+    let ax, ay;
+    if (reads) {
+      ax = shot.tx + gauss() * ((1 - sk) * 0.2 * L.gW + 4);
+      ay = shot.ty + gauss() * ((1 - sk) * 0.18 * L.gH + 4);
+    } else if (Math.random() < 0.3) {
+      ax = L.cx + pose.x; ay = L.gB - L.gH * 0.4;                    // es queda quiet
+    } else {
+      ax = L.cx + rnd(-0.45, 0.45) * L.gW; ay = L.gB - rnd(0.1, 0.85) * L.gH; // s'arrisca a un costat
+    }
+    const want = poseFor(ax, ay);
+    // temps de reacció i agilitat: si no hi arriba, es queda a mig camí
+    const react = 0.05 + (1 - sk) * 0.14;
+    const agility = 0.7 + sk * 0.7;
+    const need = (0.1 + (Math.abs(want.x - pose.x) / L.gW) * 0.55 + (Math.abs(want.rot) / 90) * 0.24 + (Math.abs(want.y) / L.gH) * 0.35) / agility;
+    const avail = Math.max(T - react, 0.05);
+    const f = Math.min(1, avail / need);
+    const fin = { x: lerp(pose.x, want.x, f), y: want.y * f, rot: want.rot * f };
 
+    // ---- resultat natural: la bola toca el porter on és de veritat? ----
+    let natural = shot.miss ? "miss" : shot.post ? "post" : touches(fin, shot.tx, shot.ty) ? "save" : "goal";
+    let d = { result: natural, ball: "normal" };
+    if (natural === "goal" || natural === "save") {
+      const sp = pickSpecial(shot, natural);
+      if (sp) d = sp;
+    }
+
+    // ---- moviment del porter ----
+    const startMove = (p, dur) => setTimeout(() => { if (token === runId) moveGK(p.x, p.y, p.rot, dur); }, react * 1000);
     if (d.special) {
       sfx.special(); showLabel(d.label);
       if (d.prop) setProp(d.prop, true);
       act(d.act, 1800);
       burst(d.burst || ["✨"], L.cx, L.gT + L.gH * 0.4, 7, 0.8);
-    }
-
-    if (d.result === "save" && d.act === "teleport") {
-      setTimeout(() => moveGK(dx, dy, rot * 0.3, 0.04), T * 1000 * 0.7);
-    } else if (d.result === "save" && d.ball === "normal") {
-      setTimeout(() => moveGK(dx, dy, rot, T * 0.85), reactDelay);
-    } else if (d.result === "goal" && !d.special) {
-      // es tira malament: cap a l'altre costat o tard
-      if (Math.random() < 0.55) setTimeout(() => moveGK(-dx * 0.8 || rnd(-1, 1) * L.gW * 0.3, 0, -rot * 0.8 || rnd(-40, 40), T * 0.8), reactDelay);
-      else setTimeout(() => moveGK(dx * 0.45, dy * 0.3, rot * 0.4, T * 1.1), reactDelay + 120);
-    } else if (d.result === "goal" && d.act === "aside") {
-      moveGK(-Math.sign(dx || 1) * L.gW * 0.42, 0, 0, 0.45);
-    } else if ((d.result === "miss" || d.result === "post") && !d.special) {
-      setTimeout(() => moveGK(dx * 0.6, dy * 0.5, rot * 0.5, T), reactDelay);
+      if (d.result === "goal") {
+        // distret: s'aparta de la trajectòria de la bola
+        const away = -Math.sign(shot.tx - L.cx - pose.x || 1) * L.gW * (d.act === "aside" ? 0.42 : 0.28);
+        moveGK(away, 0, 0, d.act === "aside" ? 0.45 : 0.3);
+      } else if (d.ball === "normal") {
+        // aimbot / sombrero: arriba exactament on va la bola
+        const exact = poseFor(shot.tx, shot.ty);
+        if (d.act === "teleport") setTimeout(() => token === runId && moveGK(exact.x, exact.y, exact.rot, 0.04), T * 700);
+        else startMove(exact, avail);
+      }
+    } else {
+      startMove(fin, avail);
     }
 
     // ---- bola ----
@@ -314,9 +370,19 @@
     nextShot();
   }
 
+  // mentre espera el xut, el porter es mou d'un costat a l'altre (busca el forat!)
+  let shuffleT = null;
+  function shuffle() {
+    if (state !== "ready") return;
+    const amp = cfg.idle === "drunk" ? 0.2 : cfg.idle === "dance" ? 0.16 : 0.12;
+    moveGK(rnd(-amp, amp) * L.gW, 0, 0, rnd(0.25, 0.45), "ease-in-out");
+    shuffleT = setTimeout(shuffle, rnd(650, 1500));
+  }
+
   function nextShot() {
     state = "ready";
     moveGK(0, 0, 0, 0.5);
+    clearTimeout(shuffleT); shuffleT = setTimeout(shuffle, 900);
     gkIn.className = `gk-in idle-${cfg.idle}`;
     resetBall();
     big.classList.remove("on");
@@ -401,17 +467,17 @@
     GV.loadVoice(`${ch.id}_gol`); GV.loadVoice(`${ch.id}_parada`);
     requestAnimationFrame(() => {
       layout();
-      gkEl.style.transition = "none"; gkEl.style.transform = "none";
+      gkEl.style.transition = "none"; gkEl.style.transform = "none"; pose = { x: 0, y: 0, rot: 0 };
       nextShot();
       say(pick(["Vinga, xuta si tens collons!", "A veure què saps fer...", "Aquí no entra res."]));
     });
   }
-  function exit() { state = "off"; runId++; endEl.classList.remove("on"); }
+  function exit() { state = "off"; runId++; clearTimeout(shuffleT); endEl.classList.remove("on"); }
 
   $("#g-exit").onclick = () => history.back();
   $("#g-back").onclick = () => history.back();
   $("#g-again").onclick = () => { GV.stopVoice(); GV.blip(660); start(ch); };
   window.addEventListener("resize", () => { if (state !== "off") { layout(); if (state === "ready") resetBall(); } });
 
-  window.Game = { start, exit };
+  window.Game = { start, exit, _t: { touches: (p, x, y) => touches(p, x, y), poseFor: (x, y) => poseFor(x, y), L: () => L } };
 })();

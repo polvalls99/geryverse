@@ -1,7 +1,9 @@
 // ============================================================
 //  GERYVERSE · TANDA DE PENALS — configuració de cada porter
 //
-//  skill:   0-1, com de bo és parant (abans de comptar on xutes)
+//  skill:   0-1, com de bo és: com sovint llegeix el xut, com de precís
+//           es tira i com de ràpid reacciona. El resultat depèn de si el
+//           seu cos/guarda/stick toca la bola de veritat.
 //  kit:     j = samarreta, t = detalls, p = espinilleres, s = stick
 //  guarda:  emoji que porta a la mà (la "guarda" del porter)
 //  idle:    animació mentre espera el xut
@@ -11,6 +13,9 @@
 //      ball    'normal' | 'stopDrop' | 'heartOut' | 'falcon' | 'slice'
 //      act     animació del porter
 //      cond    (opcional) només si es compleix, p.ex. xuts alts
+//      when    'goal' = només si anava a ser gol (rescat), 'save' = només si
+//              l'anava a parar (errada), 'any' = sempre. Per defecte: les que
+//              salven fan de rescat i les que regalen gol fan d'errada.
 //  onGoal / onSave: reacció quan li fas gol / quan l'atura
 //  lines:   frases (text) — si existeix audio/<id>_gol.mp3 o
 //           audio/<id>_parada.mp3 també sona l'àudio
@@ -35,7 +40,7 @@ window.GK = {
     skill: 0.12, num: "♥", idle: "float", halo: true, wings: true,
     kit: { j: "#f4efe4", t: "#d4a537", p: "#ffffff", s: "#d4a537" }, guarda: "☁️",
     specials: [
-      { id: "aside", chance: 0.45, result: "goal", ball: "normal", act: "aside",
+      { id: "aside", chance: 0.4, when: "any", result: "goal", ball: "normal", act: "aside",
         label: "😇 ES DEIXA MARCAR", burst: ["✨", "😇"] },
     ],
     onGoal: { act: "applaud", burst: ["👏", "👏", "✨"] },
@@ -189,7 +194,7 @@ window.GK = {
     skill: 0.4, num: "🌵", idle: "drunk", stick: "guitar",
     kit: { j: "#141414", t: "#d9d9d9", p: "#141414", s: "#c8873a" }, guarda: "🌮",
     specials: [
-      { id: "sombrero", chance: 1, cond: (s) => s.hy > 0.68, result: "save", ball: "normal", act: "hatblock",
+      { id: "sombrero", chance: 1, cond: (s) => s.hy > 0.68 && Math.abs(s.hx) < 0.75, result: "save", ball: "normal", act: "hatblock",
         label: "🤠 EL SOMBRERO HO PARA TOT", burst: ["🤠", "🌵"] },
       { id: "tequila", chance: 0.2, result: "goal", ball: "normal", act: "drink", prop: "🥃",
         label: "🥃 ESTAVA FENT UN TEQUILA", burst: ["🥃", "🍋", "🧂"] },
