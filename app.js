@@ -311,12 +311,8 @@
 
   // perfil de sota (es veu lliscant cap avall a la selecció)
   function fillProfile(g) {
-    $("#sp-num").textContent = `#${String(G.indexOf(g) + 1).padStart(2, "0")}`;
-    $("#sp-cls").textContent = g.cls;
-    $("#sp-name").textContent = g.name;
-    $("#sp-epithet").textContent = g.title;
+    $("#sp-cls").textContent = `#${String(G.indexOf(g) + 1).padStart(2, "0")} · ${g.cls}`;
     $("#sp-bio").textContent = g.bio;
-    renderStats($("#sp-stats"), g);
     const [mv, ...desc] = g.move.split(" — ");
     $("#sp-move").innerHTML = `${mv}<small>${desc.join(" — ")}</small>`;
     $("#sp-quote").textContent = `“${clean(g.line)}”`;
