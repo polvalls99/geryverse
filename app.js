@@ -32,20 +32,28 @@
   }
 
   let voiceToken = 0;
+  const speaking = (on, g) => {
+    const sub = $("#sub");
+    if (on && screen === "select") { sub.textContent = g.line; sub.classList.add("on"); }
+    else sub.classList.remove("on");
+    $("#ch-quote").classList.toggle("speaking", on && screen === "chosen");
+  };
   function playVoice(id) {
     if (!ctx) return;
     stopVoice();
     const token = ++voiceToken;
+    const g = G.find((x) => x.id === id);
     loadVoice(id).then((buf) => {
       if (!buf || token !== voiceToken) return;
       const src = ctx.createBufferSource();
       src.buffer = buf; src.connect(master); src.start();
-      current = src;
-      src.onended = () => { if (current === src) current = null; };
+      current = src; speaking(true, g);
+      src.onended = () => { if (current === src) { current = null; speaking(false); } };
     });
   }
   function stopVoice() {
     voiceToken++;
+    speaking(false);
     if (current) { try { current.stop(); } catch (e) {} current = null; }
   }
 
@@ -133,15 +141,18 @@
     root.style.setProperty("--accent", g.color);
     $("#bg-img").style.backgroundImage = `url(img/${g.id}.webp)`;
     $("#counter").textContent = `${String(idx + 1).padStart(2, "0")}/${N}`;
-    $("#epithet").textContent = g.epithet;
+    $("#epithet").textContent = g.title;
     const nm = $("#name");
     nm.textContent = g.name; nm.classList.remove("in"); void nm.offsetWidth; nm.classList.add("in");
-    $("#stats").innerHTML = Object.entries(g.stats)
-      .map(([k]) => `<span>${k}</span><div class="bar"><i></i></div>`).join("");
+    renderStats($("#stats"), g);
+  }
+
+  function renderStats(el, g) {
+    el.innerHTML = g.stats
+      .map(([k, v, txt]) => `<span>${k}</span><div class="bar"><i></i></div><b>${txt ?? v}</b>`).join("");
     requestAnimationFrame(() => requestAnimationFrame(() => {
-      Object.values(g.stats).forEach((v, i) => {
-        const bar = $("#stats").querySelectorAll(".bar i")[i];
-        if (bar) bar.style.width = v * 10 + "%";
+      el.querySelectorAll(".bar i").forEach((bar, i) => {
+        bar.style.width = Math.max(g.stats[i][1] * 10, 2) + "%";
       });
     }));
   }
@@ -238,10 +249,16 @@
     document.body.classList.remove("shake"); void document.body.offsetWidth; document.body.classList.add("shake");
     $("#ch-img").style.backgroundImage = `url(img/${g.id}.webp)`;
     $("#ch-name").textContent = g.name;
-    $("#ch-epithet").textContent = g.epithet;
-    $("#ch-quote").textContent = `“${g.quote}”`;
-    $("#ch-move").textContent = g.move;
+    $("#ch-epithet").textContent = g.title;
+    $("#ch-num").textContent = `#${String(idx + 1).padStart(2, "0")}`;
+    $("#ch-cls").textContent = g.cls;
+    $("#ch-bio").textContent = g.bio;
+    const [mv, ...desc] = g.move.split(" — ");
+    $("#ch-move").innerHTML = `${mv}<small>${desc.join(" — ")}</small>`;
+    $("#ch-quote").textContent = `“${g.line}”`;
+    $("#ch-scroll").scrollTop = 0;
     show("chosen");
+    renderStats($("#ch-stats"), g);
     const r = $("#ch-ready"); r.classList.remove("go"); void r.offsetWidth; r.classList.add("go");
     setTimeout(() => playVoice(g.id), 300);
   }

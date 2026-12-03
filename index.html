@@ -36,6 +36,7 @@
     <div id="track" class="track"></div>
     <button class="nav prev" id="prev" aria-label="Anterior">◀</button>
     <button class="nav next" id="next" aria-label="Següent">▶</button>
+    <div class="sub" id="sub"></div>
   </div>
 
   <div class="info">
@@ -58,16 +59,30 @@
 <section id="chosen" class="screen">
   <div class="ch-stripes"></div>
   <div class="ch-img" id="ch-img"></div>
-  <div class="ch-body">
-    <div class="ch-tag">PLAYER 1 HA TRIAT</div>
-    <div class="ch-name" id="ch-name"></div>
-    <div class="ch-epithet" id="ch-epithet"></div>
-    <blockquote class="ch-quote" id="ch-quote"></blockquote>
-    <div class="ch-move"><span>MOVIMENT ESPECIAL</span><b id="ch-move"></b></div>
-    <div class="ch-actions">
-      <button id="ch-play" class="btn main">🔊 ESCOLTA</button>
-      <button id="ch-back" class="btn ghost">↺ CANVIA</button>
+  <div class="ch-scroll" id="ch-scroll">
+    <div class="ch-hero">
+      <div class="ch-tag">PLAYER 1 HA TRIAT</div>
+      <div class="ch-name" id="ch-name"></div>
+      <div class="ch-epithet" id="ch-epithet"></div>
     </div>
+    <div class="ch-sheet">
+      <div class="ch-row">
+        <div class="ch-chip" id="ch-num"></div>
+        <div class="ch-chip" id="ch-cls"></div>
+      </div>
+      <h3>📜 BACKGROUND</h3>
+      <p class="ch-bio" id="ch-bio"></p>
+      <h3>📊 ESTADÍSTIQUES</h3>
+      <div class="stats big" id="ch-stats"></div>
+      <h3>⚡ MOVIMENT ESPECIAL</h3>
+      <div class="ch-move" id="ch-move"></div>
+      <h3>🎙️ FRASE</h3>
+      <blockquote class="ch-quote" id="ch-quote"></blockquote>
+    </div>
+  </div>
+  <div class="ch-actions">
+    <button id="ch-back" class="btn ghost">↺ CANVIA</button>
+    <button id="ch-play" class="btn main">🔊 ESCOLTA</button>
   </div>
   <div class="ch-ready" id="ch-ready">READY?</div>
 </section>
