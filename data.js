@@ -15,6 +15,14 @@ window.GERYS = [
     line: "[shouting] {CALVOOO|CALVUUU}! Però què fas, tio?! Ets un puto {NPC|ene pe ce}! Defenses o passeges per la pista? [frustrated] Després em marquen i encara em preguntareu què ha passat!",
   },
   {
+    id: "arab", name: "AL-GERARD", title: "El Príncep del Desert", cls: "Reialesa · Calma",
+    color: "#e9b44c",
+    bio: "Va arribar al partit en un 4x4 blanc travessant les dunes, amb el seu falcó a l'espatlla. No s'altera mai: si li marquen, diu «inshallah» i continua. Considera la porteria el seu palau i els defenses, els seus súbdits.",
+    stats: [["AUTORITAT", 10], ["PETROLI", 10], ["CALMA", 10], ["INSHALLAHS", 10, "∞"]],
+    move: "Tempesta de Sorra — Ningú veu la bola, ni ell",
+    line: "[calm] {Salam aleikum, germans. Tranquils: la porteria d'Al-Gerard està protegida. Avui no passa ni una bola... inshallah!|السلام عليكم يا إخوتي. اطمئنوا، مرمى الجيرارد محمي. اليوم لن تمر ولا كرة واحدة... إن شاء الله!}",
+  },
+  {
     id: "angel", name: "GERARD GOODGUY", title: "L'Ànima de l'Equip", cls: "Suport · Llegendari",
     color: "#ffd166",
     bio: "La versió que només existeix en somnis. Felicita els defenses, abraça l'àrbitre i diu «no passa res» després d'un gol en contra. Els científics encara no han pogut confirmar que existeixi. Si el veus, pots demanar un desig.",
@@ -69,14 +77,6 @@ window.GERYS = [
     stats: [["XULERIA", 10], ["RIZZ", 10], ["CUBATES", 9], ["HORES DE SON", 1]],
     move: "Cava a Domicili — Celebra l'aturada abans de fer-la",
     line: "[laughs] Tranquil·la, princesa, no cal que em miris tant, que després la gent s'enamora. Jo venia a jugar un partit... però si avui soc irresistible, què hi farem?",
-  },
-  {
-    id: "arab", name: "AL-GERARD", title: "El Príncep del Desert", cls: "Reialesa · Calma",
-    color: "#e9b44c",
-    bio: "Va arribar al partit en un 4x4 blanc travessant les dunes, amb el seu falcó a l'espatlla. No s'altera mai: si li marquen, diu «inshallah» i continua. Considera la porteria el seu palau i els defenses, els seus súbdits.",
-    stats: [["AUTORITAT", 10], ["PETROLI", 10], ["CALMA", 10], ["INSHALLAHS", 10, "∞"]],
-    move: "Tempesta de Sorra — Ningú veu la bola, ni ell",
-    line: "[calm] {Salam aleikum, germans. Tranquils: la porteria d'Al-Gerard està protegida. Avui no passa ni una bola... inshallah!|السلام عليكم يا إخوتي. اطمئنوا، مرمى الجيرارد محمي. اليوم لن تمر ولا كرة واحدة... إن شاء الله!}",
   },
   {
     id: "anime", name: "GERARD-CHAN", title: "La Noia Otaku", cls: "Màgica · Kawaii",
