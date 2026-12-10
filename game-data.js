@@ -80,8 +80,8 @@ window.GK = {
     onGoal: { act: "offended", burst: ["😤", "💔"] },
     onSave: { act: "hairflip", burst: ["✨", "💖", "✨", "💎", "✨"] },
     lines: {
-      save: ["[sarcastic] Ni un cabell fora de lloc, amor.", "[confident] Slay, cuca. Slay.", "[sarcastic] Això és talent, cuca.", "[sarcastic] Uiii... {bon passe|bon pàsse}, cuca! Gràcies pel regal.", "[sarcastic] Amor, xutes com fa petons la teva ex: sense ganes."],
-      goal: ["[shouting] Perdona?! M'has despentinat!", "[sarcastic] Aquesta bola no estava a l'altura.", "[angry] Ni t'atreveixis a celebrar-ho.", "[shouting] Ai no, que m'has trencat una ungla!", "[sarcastic] Molt bé, has marcat. Però aquest xandall, cuca... de veritat?"],
+      save: ["[sarcastic] Ni un cabell fora de lloc, amor.", "[confident] Slay, cuca. Slay.", "[sarcastic] Això és talent, cuca.", "[sarcastic] Uiii... {bon passe|bon pàsse}, cuca! Gràcies pel regal."],
+      goal: ["[shouting] Perdona?! M'has despentinat!", "[sarcastic] Aquesta bola no estava a l'altura.", "[angry] Ni t'atreveixis a celebrar-ho.", "[shouting] Ai no, que m'has trencat una ungla!"],
       final: { humil: "[shouting] Tants gols?! Això és un atac al meu outfit!", win: "[sarcastic] Has guanyat, amor. Gaudeix-ho, que no tornarà a passar.", lose: "[confident] He guanyat sense despentinar-me. Slay.", wall: "[laughs] Ni una, cuca. Això és talent pur." },
     },
   },
