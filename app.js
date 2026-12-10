@@ -1,4 +1,5 @@
 (() => {
+  const VER = (document.currentScript.src.split("?")[1] || "");  // mateix ?v= que index.html: els mp3 refets no surten de la memòria cau
   const G = window.GERYS;
   const N = G.length;
   const $ = (s) => document.querySelector(s);
@@ -62,7 +63,7 @@
   const clean = (t) => String(t).replace(/\[[^\]]*\]\s*/g, "").replace(/\{([^|}]*)\|[^}]*\}/g, "$1").trim();
   function loadVoice(id) {
     if (buffers[id] !== undefined) return buffers[id];
-    buffers[id] = fetch(`audio/${id}.mp3`)
+    buffers[id] = fetch(`audio/${id}.mp3?${VER}`)
       .then((r) => (r.ok ? r.arrayBuffer() : Promise.reject()))
       .then((ab) => new Promise((res, rej) => ctx.decodeAudioData(ab, res, rej)))
       .catch(() => null);
