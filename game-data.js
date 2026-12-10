@@ -32,9 +32,9 @@ window.GK = {
     onGoal: { act: "throwstick", burst: ["💢", "🤬", "💢"] },
     onSave: { act: "flex", burst: ["💪", "🔥"] },
     lines: {
-      save: ["[shouting] Aquesta és casa meva, {calvo|calvu}!", "Per això soc el {millor|milló}, {NPC|ene pe ce}!", "[laughs] Ni amb dos intents, tio!", "{Bon passe Guilleme!|Bon pàsse Guiyéme!}", "[laughs] Torna quan tinguis pèls als ous, {calvo|calvu}."],
+      save: ["[shouting] Aquesta és casa meva, {calvo|calvu}!", "{Per això|Par això} soc el {millor|milló}, {NPC|ene pe ce}!", "[laughs] Ni amb dos intents, tio!", "{Bon passe Guilleme!|Bon pàsse Guiyéme!}", "[laughs] Torna quan tinguis pèls als ous, {calvo|calvu}."],
       goal: ["[shouting] {CALVOOO|CALVUUU}! On és la defensa?!", "[frustrated] Però què fas, tio?! {NPC|ene pe ce}!", "[angry] La culpa és vostra, eh!", "[frustrated] És alta! Àrbitre, aquesta era alta, eh! No val!", "[frustrated] Joder, si ets manco! MANCO! I encara em marques, tio!", "[shouting] Qui marcava aquest?! Ningú! Com sempre!", "[shouting] Em cago en tot! Defensa de merda, sou tots uns {NPC|ene pe ce}!"],
-      final: { humil: "[shouting] {CALVOOO|CALVUUU}! M'has humiliat, però la culpa és de la defensa!", win: "[frustrated] Tres gols... i ningú m'ha ajudat, eh!", lose: "[laughs] Dos golets i prou. Per això soc el {millor|milló}.", wall: "[shouting] T'he rebentat, {NPC|ene pe ce}! Aquesta és casa meva!" },
+      final: { humil: "[shouting] {CALVOOO|CALVUUU}! M'has humiliat, però la culpa és de la defensa!", win: "[frustrated] Tres gols... i ningú m'ha ajudat, eh!", lose: "[laughs] Dos golets i prou. {Per això|Par això} soc el {millor|milló}.", wall: "[shouting] T'he rebentat, {NPC|ene pe ce}! Aquesta és casa meva!" },
     },
   },
 

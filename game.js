@@ -358,7 +358,7 @@
     const fxX = L.cx, fxY = L.gT + L.gH * 0.35;
     if (isGoal) {
       showBig("GOOOL!", "goal"); GV.flash(); shake(); GV.vibrate([40, 40, 80]);
-      GV.playSfx("sfx_horn", 0.3); GV.playSfx("sfx_crowd", 0.7);
+      GV.playSfx("sfx_horn", 0.14); GV.playSfx("sfx_crowd", 0.45);
       const r = cfg.onGoal; if (r) { if (!d.special || d.act === "aside") act(r.act, 1600); burst(r.burst, fxX, fxY, 9); }
       sayLine("goal", "gol");
     } else {
