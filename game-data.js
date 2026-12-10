@@ -33,7 +33,7 @@ window.GK = {
     onSave: { act: "flex", burst: ["💪", "🔥"] },
     lines: {
       save: ["[shouting] Aquesta és casa meva, {calvo|calvu}!", "Per això soc el {millor|milló}, {NPC|ene pe ce}!", "[laughs] Ni amb dos intents, tio!", "{Bon passe, Guilleme, tio!|Bon pàsse, Guiyéme, tío!}"],
-      goal: ["[shouting] {CALVOOO|CALVUUU}! On és la defensa?!", "[frustrated] Però què fas, tio?! {NPC|ene pe ce}!", "[angry] La culpa és vostra, eh!", "[outraged] ÉS ALTAAA! Àrbitre, aquesta era alta! No val, no val!", "[frustrated] Joder, si ets manco! MANCO! I encara em marques, tio!"],
+      goal: ["[shouting] {CALVOOO|CALVUUU}! On és la defensa?!", "[frustrated] Però què fas, tio?! {NPC|ene pe ce}!", "[angry] La culpa és vostra, eh!", "[frustrated] És alta! Àrbitre, aquesta era alta, eh! No val!", "[frustrated] Joder, si ets manco! MANCO! I encara em marques, tio!"],
       final: { humil: "[shouting] {CALVOOO|CALVUUU}! M'has humiliat, però la culpa és de la defensa!", win: "[frustrated] Tres gols... i ningú m'ha ajudat, eh!", lose: "[laughs] Dos golets i prou. Per això soc el {millor|milló}.", wall: "[shouting] T'he rebentat, {NPC|ene pe ce}! Aquesta és casa meva!" },
     },
   },
