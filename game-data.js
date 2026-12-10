@@ -33,7 +33,7 @@ window.GK = {
     onSave: { act: "flex", burst: ["💪", "🔥"] },
     lines: {
       save: ["[shouting] Aquesta és casa meva, {calvo|calvu}!", "Per això soc el millor, {NPC|ene pe ce}!", "[laughs] Ni amb dos intents, tio!"],
-      goal: ["[shouting] {CALVOOO|CALVUUU}! On és la defensa?!", "[frustrated] Però què fas, tio?! {NPC|ene pe ce}!", "[angry] La culpa és vostra, eh!", "[outraged] ÉS ALTAAA! Àrbitre, aquesta era alta! No val, no val!", "[frustrated] Joder, és que soc manco! Manco, tio, MANCO!"],
+      goal: ["[shouting] {CALVOOO|CALVUUU}! On és la defensa?!", "[frustrated] Però què fas, tio?! {NPC|ene pe ce}!", "[angry] La culpa és vostra, eh!", "[outraged] ÉS ALTAAA! Àrbitre, aquesta era alta! No val, no val!", "[frustrated] Joder, si ets manco! MANCO! I encara em marques, tio!"],
       final: { humil: "[shouting] {CALVOOO|CALVUUU}! M'has humiliat, però la culpa és de la defensa!", win: "[frustrated] Tres gols... i ningú m'ha ajudat, eh!", lose: "[laughs] Dos golets i prou. Per això soc el millor.", wall: "[shouting] T'he rebentat, {NPC|ene pe ce}! Aquesta és casa meva!" },
     },
   },
@@ -80,7 +80,7 @@ window.GK = {
     onGoal: { act: "offended", burst: ["😤", "💔"] },
     onSave: { act: "hairflip", burst: ["✨", "💖", "✨", "💎", "✨"] },
     lines: {
-      save: ["[sarcastic] Ni un cabell fora de lloc, amor.", "[confident] Slay, cuca. Slay.", "[sarcastic] Això és talent, cuca."],
+      save: ["[sarcastic] Ni un cabell fora de lloc, amor.", "[confident] Slay, cuca. Slay.", "[sarcastic] Això és talent, cuca.", "[sarcastic] Uiii... bon passe, cuca! Gràcies pel regal."],
       goal: ["[shouting] Perdona?! M'has despentinat!", "[sarcastic] Aquesta bola no estava a l'altura.", "[angry] Ni t'atreveixis a celebrar-ho."],
       final: { humil: "[shouting] Tants gols?! Això és un atac al meu outfit!", win: "[sarcastic] Has guanyat, amor. Gaudeix-ho, que no tornarà a passar.", lose: "[confident] He guanyat sense despentinar-me. Slay.", wall: "[laughs] Ni una, cuca. Això és talent pur." },
     },
