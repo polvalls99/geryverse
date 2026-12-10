@@ -76,7 +76,7 @@ window.GERYS = [
     bio: "Va arribar al partit en un 4x4 blanc travessant les dunes, amb el seu falcó a l'espatlla. No s'altera mai: si li marquen, diu «inshallah» i continua. Considera la porteria el seu palau i els defenses, els seus súbdits.",
     stats: [["AUTORITAT", 10], ["PETROLI", 10], ["CALMA", 10], ["INSHALLAHS", 10, "∞"]],
     move: "Tempesta de Sorra — Ningú veu la bola, ni ell",
-    line: "[calm] {Salam aleikum, germans. Tranquils: la porteria del Sultà està protegida. Avui no passa ni una bola... inshallah!|السلام عليكم يا إخوتي. اطمئنوا، مرمى السلطان محمي. اليوم لن تمر ولا كرة واحدة... إن شاء الله!}",
+    line: "[calm] {Salam aleikum, germans. Tranquils: la porteria d'Al-Gerard està protegida. Avui no passa ni una bola... inshallah!|السلام عليكم يا إخوتي. اطمئنوا، مرمى الجيرارد محمي. اليوم لن تمر ولا كرة واحدة... إن شاء الله!}",
   },
   {
     id: "anime", name: "GERARD-CHAN", title: "La Noia Otaku", cls: "Màgica · Kawaii",

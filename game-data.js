@@ -33,7 +33,7 @@ window.GK = {
     onSave: { act: "flex", burst: ["💪", "🔥"] },
     lines: {
       save: ["[shouting] Aquesta és casa meva, {calvo|calvu}!", "Per això soc el {millor|milló}, {NPC|ene pe ce}!", "[laughs] Ni amb dos intents, tio!", "{Bon passe Guilleme!|Bon pàsse Guiyéme!}"],
-      goal: ["[shouting] {CALVOOO|CALVUUU}! On és la defensa?!", "[frustrated] Però què fas, tio?! {NPC|ene pe ce}!", "[angry] La culpa és vostra, eh!", "[frustrated] És alta! Àrbitre, aquesta era alta, eh! No val!", "[frustrated] Joder, si ets manco! MANCO! I encara em marques, tio!"],
+      goal: ["[shouting] {CALVOOO|CALVUUU}! On és la defensa?!", "[frustrated] Però què fas, tio?! {NPC|ene pe ce}!", "[angry] La culpa és vostra, eh!", "[frustrated] És alta! Àrbitre, aquesta era alta, eh! No val!", "[frustrated] Joder, si ets manco! MANCO! I encara em marques, tio!", "[shouting] Qui marcava aquest?! Ningú! Com sempre!"],
       final: { humil: "[shouting] {CALVOOO|CALVUUU}! M'has humiliat, però la culpa és de la defensa!", win: "[frustrated] Tres gols... i ningú m'ha ajudat, eh!", lose: "[laughs] Dos golets i prou. Per això soc el {millor|milló}.", wall: "[shouting] T'he rebentat, {NPC|ene pe ce}! Aquesta és casa meva!" },
     },
   },
@@ -48,8 +48,8 @@ window.GK = {
     onGoal: { act: "applaud", burst: ["👏", "👏", "✨"] },
     onSave: { act: "sorry", burst: ["😳", "🙏"] },
     lines: {
-      save: ["[apologetic] Ai, perdona! No volia parar-la!", "[nervous] Uf, ha sigut sense voler! La següent entra, segur!"],
-      goal: ["[excited] Molt bé! Quin golàs, campió!", "[warmly] Així m'agrada! Ets un crack!", "[laughs] Ai, mira... com que soc bona persona..."],
+      save: ["[apologetic] Ai, perdona! No volia parar-la!", "[nervous] Uf, ha sigut sense voler! La següent entra, segur!", "[apologetic] Perdó, perdó! Et convido a sopar per compensar!"],
+      goal: ["[excited] Molt bé! Quin golàs, campió!", "[warmly] Així m'agrada! Ets un crack!", "[laughs] Ai, mira... com que soc bona persona...", "[excited] Va, que t'aplaudeixo i tot! Bravo!"],
       final: { humil: "[excited] Quina humiliació més bonica! Estic orgullós de tu!", win: "[warmly] Has guanyat! T'ho mereixes, campió!", lose: "[apologetic] Ai, perdona... he guanyat sense voler.", wall: "[nervous] Ui... t'ho he parat tot. Ho sento moltíssim!" },
     },
   },
@@ -64,8 +64,8 @@ window.GK = {
     onGoal: { act: "kneel", burst: ["🍂"] },
     onSave: { act: "bow", burst: ["🌸", "🌸"] },
     lines: {
-      save: ["[calm] {El meu honor està intacte.|我が名誉は、傷ひとつない。}", "[calm] {Protegit.|守った。}", "[calm] {La porteria no caurà mai.|このゴールは、決して落ちぬ。}"],
-      goal: ["[sighs] {Deshonor...|恥だ…}", "[sad] {El meu mestre estaria decebut.|師匠が見たら、失望するだろう。}", "[calm] {Meditaré sobre aquest gol.|この失点、瞑想して反省する。}"],
+      save: ["[calm] {El meu honor està intacte.|我が名誉は、傷ひとつない。}", "[calm] {Protegit.|守った。}", "[calm] {La porteria no caurà mai.|このゴールは、決して落ちぬ。}", "[calm] {Una bola. Un tall. Fi.|一球。一閃。終わり。}"],
+      goal: ["[sighs] {Deshonor...|恥だ…}", "[sad] {El meu mestre estaria decebut.|師匠が見たら、失望するだろう。}", "[calm] {Meditaré sobre aquest gol.|この失点、瞑想して反省する。}", "[sighs] {Em faré l'harakiri... demà. Avui hi ha partit.|切腹する…明日な。今日は試合だ。}"],
       final: { humil: "[sad] {Deshonor absolut. Em retiro a la muntanya.|完全なる恥。山に籠もる。}", win: "[calm] {Has lluitat amb honor. Avui la victòria és teva.|見事な戦いだった。今日の勝利はお前のものだ。}", lose: "[calm] {Bona batalla. Però la porteria resisteix.|良い戦いだった。だが、ゴールは揺るがぬ。}", wall: "[calm] {Ni un sol cop. El camí del samurai és invencible.|一撃も通さぬ。侍の道は無敵なり。}" },
     },
   },
@@ -81,7 +81,7 @@ window.GK = {
     onSave: { act: "hairflip", burst: ["✨", "💖", "✨", "💎", "✨"] },
     lines: {
       save: ["[sarcastic] Ni un cabell fora de lloc, amor.", "[confident] Slay, cuca. Slay.", "[sarcastic] Això és talent, cuca.", "[sarcastic] Uiii... {bon passe|bon pàsse}, cuca! Gràcies pel regal."],
-      goal: ["[shouting] Perdona?! M'has despentinat!", "[sarcastic] Aquesta bola no estava a l'altura.", "[angry] Ni t'atreveixis a celebrar-ho."],
+      goal: ["[shouting] Perdona?! M'has despentinat!", "[sarcastic] Aquesta bola no estava a l'altura.", "[angry] Ni t'atreveixis a celebrar-ho.", "[shouting] Ai no, que m'has trencat una ungla!"],
       final: { humil: "[shouting] Tants gols?! Això és un atac al meu outfit!", win: "[sarcastic] Has guanyat, amor. Gaudeix-ho, que no tornarà a passar.", lose: "[confident] He guanyat sense despentinar-me. Slay.", wall: "[laughs] Ni una, cuca. Això és talent pur." },
     },
   },
@@ -98,8 +98,8 @@ window.GK = {
     onGoal: { act: "rage", burst: ["⌨️", "🖱️", "💢"] },
     onSave: { act: "dab", burst: ["🏆", "🎮"] },
     lines: {
-      save: ["[shouting] GG EZ!", "[laughs] Skill issue, bro.", "[sarcastic] Noob detectat."],
-      goal: ["[shouting] LAG! Ha sigut lag!", "[frustrated] Reporta! És hack!", "[frustrated] El servidor va fatal!"],
+      save: ["[shouting] GG EZ!", "[laughs] Skill issue, bro.", "[sarcastic] Noob detectat.", "[confident] Headshot, tio. Que passi el següent!"],
+      goal: ["[shouting] LAG! Ha sigut lag!", "[frustrated] Reporta! És hack!", "[frustrated] El servidor va fatal!", "[frustrated] Era el meu germà petit que jugava! No compta!"],
       final: { humil: "[shouting] Això és hack! Reporta'l! Reporta'l!", win: "[frustrated] Ha sigut lag tota la partida, que consti.", lose: "[laughs] GG, bro. Skill issue.", wall: "[shouting] GG EZ! T'he rebentat, noob!" },
     },
   },
@@ -115,7 +115,7 @@ window.GK = {
     onSave: { act: "flex", burst: ["💸", "💎"] },
     lines: {
       save: ["[calm] Respect the boss.", "[calm] Nobody gets in without permission.", "[laughs] You feel me?"],
-      goal: ["[calm] Yo... you gonna pay for that.", "[calm] My lawyer's gonna call you.", "[calm] It's cool. I'm writing that down."],
+      goal: ["[calm] Yo... you gonna pay for that.", "[calm] My lawyer's gonna call you.", "[calm] It's cool. I'm writing that down.", "[calm] Nobody saw that. Capisci? Ah no, wait... that's the Italian guy."],
       final: { humil: "[calm] That many goals on my block... somebody's gonna pay, you feel me?", win: "[calm] You won. Respect. But don't get used to it.", lose: "[calm] The boss wins. Like always.", wall: "[laughs] Nobody gets in here. Respect the boss." },
     },
   },
@@ -131,7 +131,7 @@ window.GK = {
     onSave: { act: "kiss", burst: ["❤️", "🌹", "❤️"] },
     lines: {
       save: ["[whispers] Sabia que vindries cap a mi...", "[whispers] Tan previsible... i tan bonic.", "[whispers] Shh... no diguis res."],
-      goal: ["[whispers] Has entrat... al meu cor.", "[sighs] Ho has fet amb tanta passió...", "[sad] M'has trencat... la porteria."],
+      goal: ["[whispers] Has entrat... al meu cor.", "[sighs] Ho has fet amb tanta passió...", "[sad] M'has trencat... la porteria.", "[whispers] Ho has fet... sense ni demanar permís. M'agrada."],
       final: { humil: "[whispers] M'has humiliat... i m'ha agradat.", win: "[whispers] Has guanyat... i també el meu cor.", lose: "[whispers] Tranquil·la... perdre contra mi també és bonic.", wall: "[whispers] Shh... ni una. Ja t'he dit que avui estava guapo." },
     },
   },
@@ -146,8 +146,8 @@ window.GK = {
     onGoal: { act: "shrug", burst: ["🍸"] },
     onSave: { act: "cava", burst: ["🍾", "🥂", "✨", "🍾"] },
     lines: {
-      save: ["[laughs] Tranquil·la, princesa, és normal.", "[excited] Cava per a tothom!", "[confident] Irresistible, ho sé."],
-      goal: ["[laughs] Estava saludant una fan...", "[frustrated] Ei, no compta, estava ocupat!", "[sighs] Ha sigut un gol per amor."],
+      save: ["[laughs] Tranquil·la, princesa, és normal.", "[excited] Cava per a tothom!", "[confident] Irresistible, ho sé.", "[laughs] Aquesta te la dedico, guapa de la grada."],
+      goal: ["[laughs] Estava saludant una fan...", "[frustrated] Ei, no compta, estava ocupat!", "[sighs] Ha sigut un gol per amor.", "[laughs] Estava donant el meu número a l'àrbitra..."],
       final: { humil: "[laughs] M'has humiliat, però el meu número segueix disponible.", win: "[sighs] Has guanyat perquè estava saludant les fans.", lose: "[laughs] Guanyo jo, princesa. Com sempre.", wall: "[confident] Ni una. Irresistible fins i tot a la porteria." },
     },
   },
@@ -162,9 +162,9 @@ window.GK = {
     onGoal: { act: "calm", burst: ["🏜️"] },
     onSave: { act: "flex", burst: ["🪙", "👑", "🪙"] },
     lines: {
-      save: ["[confident] {Inshallah, la bola és meva.|إن شاء الله، الكرة لي.}", "[excited] {Yallah! El Sultà no falla.|يلا! السلطان لا يخطئ أبداً.}", "[calm] {Tranquils, nois... el Sultà és aquí.|اطمئنوا يا شباب... السلطان هنا.}"],
-      goal: ["[sighs] {Mektub... estava escrit.|مكتوب... كان مكتوباً.}", "[calm] {Tranquil, germà... inshallah la següent.|لا بأس يا أخي... إن شاء الله المرة القادمة.}", "[sighs] {El falcó estava dormint.|الصقر كان نائماً.}"],
-      final: { humil: "[sighs] {Mektub... el Sultà ha estat humiliat.|مكتوب... لقد أُهين السلطان.}", win: "[calm] {Has guanyat, germà. Inshallah, la revenja.|فزت يا أخي. إن شاء الله، الثأر قريب.}", lose: "[confident] {Yallah! El Sultà guanya, inshallah.|يلا! السلطان ينتصر، إن شاء الله.}", wall: "[excited] {Ni una bola! El Sultà és el rei del desert!|ولا كرة واحدة! السلطان ملك الصحراء!}" },
+      save: ["[confident] {Inshallah, la bola és meva.|إن شاء الله، الكرة لي.}", "[excited] {Yallah! Al-Gerard no falla!|يلا! الجيرارد لا يخطئ أبداً!}", "[calm] {Tranquils, nois... Al-Gerard és aquí.|اطمئنوا يا شباب... الجيرارد هنا.}"],
+      goal: ["[sighs] {Mektub... estava escrit.|مكتوب... كان مكتوباً.}", "[calm] {Tranquil, germà... inshallah la següent.|لا بأس يا أخي... إن شاء الله المرة القادمة.}", "[sighs] {El falcó estava dormint.|الصقر كان نائماً.}", "[sighs] {Germà... això ho pago amb camells.|يا أخي... سأدفع ثمن هذا بالجمال.}"],
+      final: { humil: "[sighs] {Mektub... Al-Gerard ha estat humiliat.|مكتوب... لقد أُهين الجيرارد.}", win: "[calm] {Has guanyat, germà. Inshallah, la revenja.|فزت يا أخي. إن شاء الله، الثأر قريب.}", lose: "[confident] {Yallah! Al-Gerard guanya, inshallah.|يلا! الجيرارد ينتصر، إن شاء الله.}", wall: "[excited] {Ni una bola! Al-Gerard és el rei del desert!|ولا كرة واحدة! الجيرارد ملك الصحراء!}" },
     },
   },
 
@@ -179,7 +179,7 @@ window.GK = {
     onSave: { act: "peace", burst: ["✨", "💖", "⭐"] },
     lines: {
       save: ["[excited] {Yatta! L'he parat, onii-chan!|やった！止めたよ、お兄ちゃん！}", "[excited] {Kyaa! Soc invencible!|きゃー！無敵だもん！}", "[excited] {Ànims, Gerard-chan!|がんばって、ジェラールちゃん！}"],
-      goal: ["[sad] {Uwaaa... dolent!|うわぁぁ…いじわる！}", "[pouting] {Onii-chan, no siguis dolent!|お兄ちゃん、いじわるしないでよ！}", "[angry] {Baka! Baka! Baka!|バカ！バカ！バカ！}"],
+      goal: ["[sad] {Uwaaa... dolent!|うわぁぁ…いじわる！}", "[pouting] {Onii-chan, no siguis dolent!|お兄ちゃん、いじわるしないでよ！}", "[angry] {Baka! Baka! Baka!|バカ！バカ！バカ！}", "[sad] {No era el meu arc argumental!|こんなの私のストーリーじゃない！}"],
       final: { humil: "[sad] {Uwaaa! Onii-chan, ets molt dolent! Baka!|うわぁぁ！お兄ちゃんのいじわる！バカ！}", win: "[pouting] Has guanyat... però no t'ho perdono, onii-chan!", lose: "[excited] {Yatta! He guanyat, onii-chan!|やった！勝ったよ、お兄ちゃん！}", wall: "[excited] {Kyaaa! Ni una! Soc invencible!|きゃー！一本も入れさせないもん！無敵！}" },
     },
   },
@@ -197,7 +197,7 @@ window.GK = {
     onSave: { act: "flex", burst: ["🍕", "🇮🇹", "🍷"] },
     lines: {
       save: ["[confident] Capisci? Questa è casa mia!", "[excited] Mamma mia, che parata!", "[shouting] La famiglia protegge!"],
-      goal: ["[angry] Ma cosa fai?! Vergogna!", "[sighs] Qualcuno dovrà spiegarmi...", "[sad] Mamma mia... che disastro."],
+      goal: ["[angry] Ma cosa fai?! Vergogna!", "[sighs] Qualcuno dovrà spiegarmi...", "[sad] Mamma mia... che disastro.", "[confident] Ti faccio un'offerta che non puoi rifiutare: rifallo... e sbaglia."],
       final: { humil: "[angry] Mamma mia, che vergogna! La famiglia non perdona.", win: "[sighs] Hai vinto... ma qualcuno dovrà spiegarmi cosa è successo.", lose: "[confident] Capisci? Questa è casa mia.", wall: "[shouting] Niente! La famiglia protegge! Andiamo!" },
     },
   },
@@ -215,7 +215,7 @@ window.GK = {
     onSave: { act: "guitar", burst: ["🎸", "🎶", "🌶️"] },
     lines: {
       save: ["[excited] ¡Ándale! ¡Aquí no pasa nada, güey!", "[excited] ¡Ay ay ay, qué paradón!", "[shouting] ¡Que viva el Gerardito!"],
-      goal: ["[shouting] ¡No manches, güey!", "[laughs] ¡Otro tequila, por favor!", "[excited] ¡Ay, mamacita, qué golazo!"],
+      goal: ["[shouting] ¡No manches, güey!", "[laughs] ¡Otro tequila, por favor!", "[excited] ¡Ay, mamacita, qué golazo!", "[sad] ¡Ay, Diosito, perdóname porque no paré!"],
       final: { humil: "[shouting] ¡No manches, güey! ¡Me has humillado! ¡Otro tequila!", win: "[laughs] ¡Ganaste, compadre! ¡Pero la fiesta sigue!", lose: "[excited] ¡Ándale! ¡Gana el Gerardito!", wall: "[shouting] ¡Ni una, güey! ¡Que viva el Gerardito, cabrones!" },
     },
   },
